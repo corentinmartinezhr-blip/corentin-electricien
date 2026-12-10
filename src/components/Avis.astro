@@ -75,6 +75,14 @@ const noteLisible = bilan.note.toLocaleString('fr-FR', { maximumFractionDigits: 
     border-top: 4px solid var(--jaune-soleil);
   }
 
+  /* Quatre avis : deux par ligne sur ordinateur, plutôt que trois puis un seul. */
+  @media (min-width: 48rem) {
+    .avis:has(> :nth-child(4):last-child) .un-avis {
+      flex-basis: calc(50% - 0.75rem);
+      max-width: 36rem;
+    }
+  }
+
   figure {
     display: flex;
     flex-direction: column;

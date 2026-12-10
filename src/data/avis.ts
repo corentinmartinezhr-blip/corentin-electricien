@@ -5,7 +5,7 @@
 // Pour ajouter un avis : une entrée ci-dessous (date au format AAAA-MM-JJ), puis mettre à jour « bilan ».
 
 export interface Avis {
-  /** Prénom et initiale du nom, comme sur Google (ex. « Camille M. »). */
+  /** Prénom et initiale du nom, comme sur Google (ex. « Camille M. ») ; nom complet pour une entreprise. */
   auteur: string;
   /** Date de publication sur Google, AAAA-MM-JJ. */
   date: string;
@@ -20,9 +20,19 @@ export interface Avis {
 }
 
 // Note moyenne et nombre total d'avis affichés sur la fiche Google (à recopier à chaque ajout).
-export const bilan = { note: 5, nombre: 6 };
+export const bilan = { note: 5, nombre: 9 }; // 10/12/2026, chiffres donnés par Corentin
 
 export const avis: Avis[] = [
+  {
+    // Une entreprise (location courte durée) : son nom tel quel, pas de prénom + initiale.
+    auteur: 'MADO Home Services',
+    date: '2026-12-10',
+    note: 5,
+    affiche: false, // l'accueil garde les 3 avis choisis par Corentin
+    depannage: true,
+    texte:
+      "Quand on est professionnel de la location courte durée et qu’on a une urgence électrique sur un logement on est ravi de s’adresser à Corentin!\nRapidité ! Il est venu en vélo le jour même!\nEfficacité! Il a diagnostiqué le problème rapidement\nExplications au top! Et même des conseils.\nTarifs corrects et honnêtes. Il a mis moins de temps que prévu sur le devis et nous avons payé moins cher que prévu !\nBref Du bonheur d’avoir un prestataire aussi compétent!",
+  },
   // Dates déduites de « il y a 3 jours » et « il y a 4 jours » sur les captures du 28/11/2026 (seul le mois s'affiche).
   {
     auteur: 'Agathe A.',
