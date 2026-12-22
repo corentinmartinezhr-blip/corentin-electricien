@@ -24,7 +24,7 @@ const { surtitre, titre, lien, photo, legende } = Astro.props;
       photo && (
         <figure>
           <img
-            class:list={{ hauteur: photo.hauteur > photo.largeur }}
+            class:list={{ hauteur: photo.hauteur >= photo.largeur }}
             src={`${photo.dossier}/${photo.fichier}${photo.uneTaille ? '' : '-960'}.webp`}
             alt={photo.alt}
             width={photo.largeur}
@@ -65,7 +65,7 @@ const { surtitre, titre, lien, photo, legende } = Astro.props;
     border-radius: var(--rayon);
   }
 
-  /* Photo en hauteur (portrait) : un cadre presque carré, pour garder le visage entier. */
+  /* Photo carrée ou en hauteur : un cadre presque carré, pour garder le visage entier. */
   .hauteur {
     aspect-ratio: 1;
   }

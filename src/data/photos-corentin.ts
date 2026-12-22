@@ -8,6 +8,14 @@ export const photosCorentin = {
     hauteur: 956,
     alt: 'Corentin, électricien, debout à côté de son vélo électrique chargé de sacoches, au-dessus du Rhône',
   },
+  // Recadrée : des passants étaient visibles à droite.
+  outils: {
+    dossier: '/photos',
+    fichier: 'corentin-outils-velo-electrique-nuit',
+    largeur: 1290,
+    hauteur: 1290,
+    alt: 'Corentin attache ses outils sur son vélo électrique, le soir',
+  },
   portrait: {
     dossier: '/portrait',
     fichier: 'corentin',
