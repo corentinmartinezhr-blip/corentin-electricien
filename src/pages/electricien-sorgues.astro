@@ -12,12 +12,10 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { photosCuisine } from '../data/photos-renovation-cuisine';
 import { decompteTemps, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.sorgues;
-const photoFour = { dossier: '/realisations/renovation-cuisine', ...photosCuisine['terminee-22-colonne-et-mur-four'] };
 const avisChoisi = avis.filter((un) => un.auteur === 'Elsa B.');
 
 const reperes = [
@@ -89,8 +87,6 @@ const questions = [
   <Recit
     surtitre={`Un chantier à ${nom}`}
     titre="Une ligne prolongée pour un four encastré"
-    photo={photoFour}
-    legende="Pour l'exemple : le four de ma propre cuisine."
   >
     <p>
       À {nom}, un client voulait brancher un four encastré. Le fil n'arrivait pas au bon endroit : je l'ai prolongé

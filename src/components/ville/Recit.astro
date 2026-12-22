@@ -1,85 +1,32 @@
 ---
-// Pages de ville : un chantier fait dans la ville, ou quelques mots de Corentin, avec une photo facultative.
-// Texte écrit par la page (slot). Photo prise ailleurs : le dire dans la légende, ne jamais laisser croire le contraire.
+// Pages de ville : un chantier fait dans la ville, ou quelques mots de Corentin. Texte écrit par la page (slot).
+// Jamais de photo de chantier ici, seulement le lien (demande de Corentin, 22/12/2026).
 interface Props {
   surtitre: string;
   titre: string;
   lien?: { url: string; texte: string };
-  photo?: { dossier: string; fichier: string; largeur: number; hauteur: number; alt: string; uneTaille?: boolean };
-  legende?: string;
 }
 
-const { surtitre, titre, lien, photo, legende } = Astro.props;
+const { surtitre, titre, lien } = Astro.props;
 ---
 
 <section class="section section--brume" aria-labelledby="recit-titre">
-  <div class:list={['conteneur', { recit: photo }]}>
-    <div class="recit__texte">
+  <div class="conteneur">
+    <div class="recit">
       <span class="surtitre">{surtitre}</span>
       <h2 id="recit-titre">{titre}</h2>
       <slot />
       {lien && <a class="recit__lien" href={lien.url}>{lien.texte}</a>}
     </div>
-    {
-      photo && (
-        <figure>
-          <img
-            class:list={{ hauteur: photo.hauteur >= photo.largeur }}
-            src={`${photo.dossier}/${photo.fichier}${photo.uneTaille ? '' : '-960'}.webp`}
-            alt={photo.alt}
-            width={photo.largeur}
-            height={photo.hauteur}
-            loading="lazy"
-            decoding="async"
-          />
-          {legende && <figcaption>{legende}</figcaption>}
-        </figure>
-      )
-    }
   </div>
 </section>
 
 <style>
   .recit {
-    display: grid;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .recit__texte {
     max-width: 40rem;
   }
 
   .recit__lien {
     font-weight: 700;
-  }
-
-  figure {
-    margin: 0;
-  }
-
-  img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--rayon);
-  }
-
-  /* Photo carrée ou en hauteur : un cadre presque carré, pour garder le visage entier. */
-  .hauteur {
-    aspect-ratio: 1;
-  }
-
-  figcaption {
-    margin-top: 0.5rem;
-    color: var(--gris-pierre);
-    font-size: 0.9375rem;
-  }
-
-  @media (min-width: 48rem) {
-    .recit {
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3rem;
-    }
   }
 </style>

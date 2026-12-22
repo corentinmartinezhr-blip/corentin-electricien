@@ -12,12 +12,10 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { photosCuisine } from '../data/photos-renovation-cuisine';
 import { decompteTemps, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.vedene;
-const photoVentilateur = { dossier: '/realisations/renovation-cuisine', ...photosCuisine['terminee-08-brasseur-air-plafonnier'] };
 const avisChoisi = avis.filter((un) => un.auteur === 'Rudy S.');
 
 const reperes = [
@@ -90,8 +88,6 @@ const questions = [
   <Recit
     surtitre="Qui vient chez vous"
     titre="Bonjour, moi c'est Corentin"
-    photo={photoVentilateur}
-    legende="Le ventilateur que j'ai posé chez moi."
     lien={{ url: '/realisations/renovation-cuisine/', texte: 'Voir ma cuisine en photos' }}
   >
     <p>

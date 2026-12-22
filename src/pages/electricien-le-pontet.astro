@@ -13,12 +13,10 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { dossierTableau, photosTableau } from '../data/photos-remplacement-tableau';
 import { decompteTemps, offreDepannage, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.lePontet;
-const photoTableau = { dossier: dossierTableau, ...photosTableau['04-apres-ouvert-cables-ranges'] };
 const avisChoisi = avis.filter((un) => un.auteur === 'Agathe A.');
 
 const reperes = [
@@ -92,8 +90,6 @@ const questions = [
   <Recit
     surtitre="Votre électricien"
     titre="Vous m'appelez, c'est moi qui viens"
-    photo={photoTableau}
-    legende="Un tableau que j'ai posé à Villeneuve-lès-Avignon."
   >
     <p>
       Je travaille seul : la personne au téléphone est celle qui sonne chez vous.

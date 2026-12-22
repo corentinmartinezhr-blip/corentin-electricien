@@ -14,13 +14,11 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { dossierTableau, photosTableau } from '../data/photos-remplacement-tableau';
 import { decompteTemps, offreDepannage } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { villeneuve, lesAngles } = villes;
 const avisChoisi = avis.filter((un) => un.auteur === 'Moara T.'); // le seul avis qui cite Villeneuve
-const photoTableau = { dossier: dossierTableau, ...photosTableau['04-apres-ouvert-cables-ranges'] };
 
 const reperes = [
   {
@@ -92,7 +90,6 @@ const questions = [
     surtitre="Un chantier à Villeneuve"
     titre="Des prises plus sûres dans une vieille maison"
     lien={{ url: '/realisations/remplacement-tableau-electrique/', texte: 'Voir ce chantier en photos' }}
-    photo={photoTableau}
   >
     <p>
       À {villeneuve.nom}, un client avait des prises à 2 trous, sans terre. La terre, c'est le fil qui vous protège
