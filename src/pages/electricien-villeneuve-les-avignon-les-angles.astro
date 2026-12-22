@@ -2,14 +2,16 @@
 // Page locale : /electricien-villeneuve-les-avignon-les-angles/ (recherches visées : « électricien Villeneuve-lès-Avignon »,
 // « électricien Les Angles »). Une seule page pour les deux communes voisines (audit du 22/12/2026).
 // Uniquement des faits déjà validés sur le site ; le récit du chantier reste sur sa propre page, on y mène par un lien.
-// Fonds alternés : brume (haut), ivoire (repères), brume (chantier), ivoire (tarif), brume (FAQ), puis olive.
+// Fonds alternés : brume (haut), ivoire (repères), brume (chantier), ivoire (avis), brume (tarif), ivoire (FAQ), puis olive.
 import Base from '../layouts/Base.astro';
 import IntroPage from '../components/IntroPage.astro';
 import Reperes from '../components/ville/Reperes.astro';
 import Recit from '../components/ville/Recit.astro';
+import Avis from '../components/Avis.astro';
 import Tarif from '../components/ville/Tarif.astro';
 import Questions from '../components/ville/Questions.astro';
 import AppelFinal from '../components/AppelFinal.astro';
+import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
 import { dossierTableau, photosTableau } from '../data/photos-remplacement-tableau';
@@ -17,6 +19,7 @@ import { decompteTemps, offreDepannage } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { villeneuve, lesAngles } = villes;
+const avisChoisi = avis.filter((un) => un.auteur === 'Moara T.'); // le seul avis qui cite Villeneuve
 const photoTableau = { dossier: dossierTableau, ...photosTableau['04-apres-ouvert-cables-ranges'] };
 
 const reperes = [
@@ -97,10 +100,15 @@ const questions = [
     </p>
     <p>J'ai changé le tableau électrique de l'étage, ajouté la terre partout et posé de nouvelles prises.</p>
   </Recit>
-  <Tarif titre="Le même prix des deux côtés du Rhône">
+  <Avis
+    liste={avisChoisi}
+    titre="Une prise qui fumait, à Villeneuve"
+    selection="Un avis choisi parmi mes avis 5 étoiles, recopié sans retouche."
+  />
+  <Tarif titre="Le même prix des deux côtés du Rhône" brume>
     Le déplacement est gratuit à Villeneuve et aux Angles, comme à Avignon. Vous payez mon temps de travail
     ({decompteTemps}) et les pièces à changer.
   </Tarif>
-  <Questions questions={questions} brume />
+  <Questions questions={questions} />
   <AppelFinal titre="Un problème électrique à Villeneuve ou aux Angles ?" devis />
 </Base>
