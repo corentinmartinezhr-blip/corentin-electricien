@@ -4,10 +4,9 @@
 // Conseils de sécurité volontairement prudents : jamais démonter le tableau ni toucher un fil.
 // Prix, horaires, délai et villes viennent des données du site : ils suivent tout changement.
 import ListeQuestions from '../ListeQuestions.astro';
-import { communes, entreprise } from '../../data/entreprise';
+import { communesEnPhrase, entreprise } from '../../data/entreprise';
 import { decompteTemps, offreDepannage, tauxHoraires } from '../../data/tarifs';
 
-const villes = `${communes.slice(0, -1).join(', ')} et ${communes.at(-1)}`;
 
 const questions = [
   {
@@ -48,7 +47,7 @@ const questions = [
   },
   {
     question: 'Dans quelles villes intervenez-vous ?',
-    reponse: `À ${villes}. À ${entreprise.ville}, je viens aussi intra-muros, à l'intérieur des remparts. Le déplacement est gratuit dans ces quatre villes.`,
+    reponse: `Je viens dans ces villes : ${communesEnPhrase}. À ${entreprise.ville}, je viens aussi intra-muros, à l'intérieur des remparts. Le déplacement est gratuit partout dans ces villes.`,
   },
 ];
 ---

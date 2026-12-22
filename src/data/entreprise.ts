@@ -48,7 +48,20 @@ export const garanties = {
 };
 
 // Zone recentrée le 30/10/2026 (dépannage d'urgence à vélo électrique) : Avignon et les villes proches.
-export const communes = ['Avignon', 'Le Pontet', 'Villeneuve-lès-Avignon', 'Les Angles'];
+// Élargie le 22/12/2026 par Corentin (Sorgues, Vedène, Morières, Entraigues). Déplacement gratuit dans toutes ces villes.
+export const communes = [
+  'Avignon',
+  'Le Pontet',
+  'Villeneuve-lès-Avignon',
+  'Les Angles',
+  'Sorgues',
+  'Vedène',
+  'Morières-lès-Avignon',
+  'Entraigues-sur-la-Sorgue',
+];
+
+/** « Avignon, Le Pontet… et Entraigues-sur-la-Sorgue », pour les phrases. */
+export const communesEnPhrase = `${communes.slice(0, -1).join(', ')} et ${communes.at(-1)}`;
 
 // Hébergeur du site (mentions légales obligatoires, LCEN art. 6).
 export const hebergeur = {

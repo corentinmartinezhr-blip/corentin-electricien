@@ -5,10 +5,9 @@
 // Voiture électrique : uniquement « prise renforcée jusqu'à 3,7 kW », jamais de borne (pas de qualification IRVE).
 // Prix, temps et villes viennent des données du site : ils suivent tout changement.
 import ListeQuestions from '../ListeQuestions.astro';
-import { communes } from '../../data/entreprise';
+import { communesEnPhrase } from '../../data/entreprise';
 import { decompteTemps, tauxInstallation } from '../../data/tarifs';
 
-const villes = `${communes.slice(0, -1).join(', ')} et ${communes.at(-1)}`;
 
 const questions = [
   {
@@ -49,7 +48,7 @@ const questions = [
   },
   {
     question: 'Dans quelles villes intervenez-vous ?',
-    reponse: `À ${villes}. Le déplacement et le devis sont gratuits dans ces quatre villes.`,
+    reponse: `Je viens dans ces villes : ${communesEnPhrase}. Le déplacement et le devis sont gratuits partout dans ces villes.`,
   },
 ];
 ---

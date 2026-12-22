@@ -59,7 +59,7 @@ Le cadrage de référence est la note de cadrage V3 (Claude Docs : https://claud
 ## Contact
 
 - Téléphone et WhatsApp : 06 83 78 69 11 (même numéro). Coordonnées et communes dans `src/data/entreprise.ts`, seule source à utiliser.
-- Zone recentrée le 30/10/2026 : Avignon, Le Pontet, Villeneuve-lès-Avignon, Les Angles. Déplacement gratuit dans ces quatre villes.
+- Zone recentrée le 30/10/2026 : Avignon, Le Pontet, Villeneuve-lès-Avignon, Les Angles. Élargie le 22/12/2026 (Corentin) à Sorgues, Vedène, Morières-lès-Avignon et Entraigues-sur-la-Sorgue. Déplacement gratuit dans toutes ces villes.
 - Présentation (faits fournis par Corentin) : 31 ans, réactif, communication et transparence, croit en l'artisanat et au fait main. Valeurs ajoutées par Corentin le 14/11/2026 : écologie (vélo), réparer avant de remplacer et mettre en valeur l'existant, matériel de bonne qualité, durable et surtout réparable, pas de gadgets (esprit « low-tech », mot à ne pas employer sur le site : jargon). Cartes de « Qui suis-je » : Réactif, clair et honnête ; À vélo électrique ; Réparer avant de remplacer ; Du solide, qui se répare ; Travail fait main. Rien d'autre sans validation.
 - Corentin parle aussi anglais (29/10/2026) : mention sous les boutons de « Me joindre directement » (page Contact) et `knowsLanguage` dans les données structurées.
 - Le bouton « Demander un devis gratuit » mène à `/contact/`.
