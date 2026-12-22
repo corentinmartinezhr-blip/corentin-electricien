@@ -26,7 +26,7 @@ export const entreprise = {
   // Langues parlées par Corentin (29/10/2026), au format des données structurées.
   langues: ['fr', 'en'],
   // Dépannage d'urgence (positionnement du 30/10/2026) : horaires, délai et déplacement à vélo électrique.
-  // Si les horaires changent : modifier aussi les tranches de prix (soir, dimanche) dans tarifs.ts.
+  // Si les horaires changent : modifier aussi la grille de tarifs.ts (« 7h–22h »).
   horaires: '7 jours sur 7, de 7h à 22h',
   horairesCourts: '7j/7 de 7h à 22h', // descriptions pour Google (texte court)
   horairesDonnees: { ouverture: '07:00', fermeture: '22:00' }, // tous les jours (données structurées)
@@ -74,10 +74,3 @@ export const hebergeur = {
 // Médiateur de la consommation (obligatoire pour un professionnel qui travaille pour des particuliers).
 // À RENSEIGNER dès l'adhésion ({ nom, site }) : la section apparaîtra seule dans les mentions légales.
 export const mediateur: { nom: string; site: string } | null = null;
-
-// Les deux communes de la rive droite du Rhône (Gard), réunies sur une page : /electricien-villeneuve-les-avignon-les-angles/.
-export const pageVilleneuve = '/electricien-villeneuve-les-avignon-les-angles/';
-export const villesGard = {
-  villeneuve: { nom: 'Villeneuve-lès-Avignon', codePostal: '30400' },
-  lesAngles: { nom: 'Les Angles', codePostal: '30133' },
-};

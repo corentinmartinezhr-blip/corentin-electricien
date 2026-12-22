@@ -1,5 +1,6 @@
 ---
-import { communes, entreprise, pageVilleneuve } from '../../data/entreprise';
+import Communes from '../Communes.astro';
+import { entreprise } from '../../data/entreprise';
 ---
 
 <section class="section" aria-labelledby="zone-titre">
@@ -10,21 +11,6 @@ import { communes, entreprise, pageVilleneuve } from '../../data/entreprise';
       Je me déplace gratuitement, {entreprise.deplacement}, dans toutes ces villes, et à {entreprise.ville} aussi
       intra-muros. J'arrive {entreprise.delai}.
     </p>
-    <ul class="liste-nue etiquettes communes" role="list">
-      {communes.map((commune) => <li>{commune}</li>)}
-    </ul>
-    <p class="autre-rive">
-      Vous habitez de l'autre côté du Rhône ? <a href={pageVilleneuve}>Électricien à Villeneuve et aux Angles</a>
-    </p>
+    <Communes />
   </div>
 </section>
-
-<style>
-  .communes {
-    margin-top: 1.75rem;
-  }
-
-  .autre-rive {
-    margin: 1.5rem 0 0;
-  }
-</style>

@@ -10,7 +10,7 @@ import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import MesureAudience from '../components/MesureAudience.astro';
 import { communes, entreprise } from '../data/entreprise';
-import { fourchettePrix } from '../data/tarifs';
+import { tauxHoraire } from '../data/tarifs';
 
 interface Props {
   /** Balise <title> : ~60 caractères maximum, mot-clé principal en premier. */
@@ -55,7 +55,7 @@ const fiche = {
   },
   image: [new URL('/portrait/corentin.webp', Astro.site).href, imagePartage.url],
   logo: new URL('/logo/logo-carre.svg', Astro.site).href,
-  priceRange: fourchettePrix,
+  priceRange: `${tauxHoraire} TTC de l'heure`,
   areaServed: communes.map((commune) => ({ '@type': 'City', name: commune })),
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',

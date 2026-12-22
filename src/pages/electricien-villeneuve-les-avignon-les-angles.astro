@@ -2,26 +2,43 @@
 // Page locale : /electricien-villeneuve-les-avignon-les-angles/ (recherches visées : « électricien Villeneuve-lès-Avignon »,
 // « électricien Les Angles »). Une seule page pour les deux communes voisines (audit du 22/12/2026).
 // Uniquement des faits déjà validés sur le site ; le récit du chantier reste sur sa propre page, on y mène par un lien.
-// Fonds alternés : brume (haut), ivoire (services), brume (chantier), ivoire (tarif), brume (FAQ), puis olive.
+// Fonds alternés : brume (haut), ivoire (repères), brume (chantier), ivoire (tarif), brume (FAQ), puis olive.
 import Base from '../layouts/Base.astro';
 import IntroPage from '../components/IntroPage.astro';
-import Services from '../components/ville/Services.astro';
-import Chantier from '../components/ville/Chantier.astro';
+import Reperes from '../components/ville/Reperes.astro';
+import Recit from '../components/ville/Recit.astro';
 import Tarif from '../components/ville/Tarif.astro';
 import Questions from '../components/ville/Questions.astro';
 import AppelFinal from '../components/AppelFinal.astro';
-import { entreprise, villesGard } from '../data/entreprise';
+import { entreprise } from '../data/entreprise';
+import { photosCorentin } from '../data/photos-corentin';
 import { dossierTableau, photosTableau } from '../data/photos-remplacement-tableau';
-import { decompteTemps, offreDepannage, tauxInstallation } from '../data/tarifs';
+import { decompteTemps, offreDepannage } from '../data/tarifs';
+import { villes } from '../data/villes';
 
-const { villeneuve, lesAngles } = villesGard;
+const { villeneuve, lesAngles } = villes;
+const photoTableau = { dossier: dossierTableau, ...photosTableau['04-apres-ouvert-cables-ranges'] };
 
-const photoVelo = {
-  dossier: '/photos',
-  fichier: 'corentin-velo-electrique-rocher-des-doms-avignon',
-  largeur: 1700,
-  hauteur: 956,
-};
+const reperes = [
+  {
+    icone: 'prise',
+    titre: 'Vos prises ont 2 trous',
+    texte:
+      "Il leur manque la terre : le fil qui vous protège quand un appareil a un défaut. Je l'ajoute et je pose de nouvelles prises.",
+  },
+  {
+    icone: 'bouclier',
+    titre: 'Votre tableau est vieux',
+    texte:
+      "Le tableau électrique coupe le courant en cas de danger. Je vérifie s'il protège encore bien, et je vous dis s'il faut le changer.",
+  },
+  {
+    icone: 'eclair',
+    titre: 'Il y a une panne',
+    texte:
+      "Un bouton du tableau saute, une prise chauffe, une pièce est éteinte : je cherche d'où ça vient et je répare.",
+  },
+] as const;
 
 const questions = [
   {
@@ -52,8 +69,8 @@ const questions = [
   <IntroPage
     surtitre="Villeneuve et Les Angles"
     titre={`Électricien à ${villeneuve.nom} et aux Angles`}
-    image={photoVelo}
-    alt="Corentin, électricien, debout à côté de son vélo électrique chargé de sacoches, au-dessus du Rhône"
+    image={photosCorentin.velo}
+    alt={photosCorentin.velo.alt}
   >
     <p>
       Une panne, une prise à ajouter, un vieux tableau à changer ? Je traverse le Rhône {entreprise.deplacement} et
@@ -63,28 +80,27 @@ const questions = [
       <strong>{entreprise.horaires}. Déplacement et devis gratuits. {offreDepannage.promesse}</strong>
     </p>
   </IntroPage>
-  <Services
-    titre="Un électricien pour la panne comme pour les travaux"
-    depannage="Tout s'est éteint, un disjoncteur saute, une prise chauffe : je cherche d'où ça vient et je répare."
-    installation={`Prises, lampes, radiateurs, VMC, tableau électrique : vous connaissez le prix avant que je commence (${tauxInstallation} de l'heure, plus le matériel).`}
+  <Reperes
+    titre="Une électricité sûre dans une maison ancienne"
+    reperes={[...reperes]}
+    lien={{ url: '/installation-electrique-avignon/', texte: "Voir tous les travaux et leur durée" }}
   />
-  <Chantier
+  <Recit
     surtitre="Un chantier à Villeneuve"
     titre="Des prises plus sûres dans une vieille maison"
-    lien="/realisations/remplacement-tableau-electrique/"
-    dossier={dossierTableau}
-    photo={photosTableau['04-apres-ouvert-cables-ranges']}
+    lien={{ url: '/realisations/remplacement-tableau-electrique/', texte: 'Voir ce chantier en photos' }}
+    photo={photoTableau}
   >
     <p>
       À {villeneuve.nom}, un client avait des prises à 2 trous, sans terre. La terre, c'est le fil qui vous protège
       quand un appareil a un défaut.
     </p>
     <p>J'ai changé le tableau électrique de l'étage, ajouté la terre partout et posé de nouvelles prises.</p>
-  </Chantier>
+  </Recit>
   <Tarif titre="Le même prix des deux côtés du Rhône">
     Le déplacement est gratuit à Villeneuve et aux Angles, comme à Avignon. Vous payez mon temps de travail
     ({decompteTemps}) et les pièces à changer.
   </Tarif>
-  <Questions questions={questions} />
+  <Questions questions={questions} brume />
   <AppelFinal titre="Un problème électrique à Villeneuve ou aux Angles ?" devis />
 </Base>

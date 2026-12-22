@@ -22,10 +22,8 @@ const euros = (montant: number) =>
 const TAUX_HORAIRE = 65;
 const parHeure = (montant: number) => `${euros(montant)} / h`;
 
-// Fourchette de prix pour les données structurées (Google) : main-d'œuvre selon le moment de la journée.
-export const fourchettePrix = `${euros(TAUX_HORAIRE)} à ${euros(TAUX_HORAIRE * 1.5)} TTC de l'heure`;
-// Taux horaires TTC par moment (FAQ de la page Dépannage).
-export const tauxHoraires = { jour: euros(TAUX_HORAIRE), soir: euros(TAUX_HORAIRE * 1.25), dimancheFeries: euros(TAUX_HORAIRE * 1.5) };
+// Un seul prix, à toute heure et tous les jours (Corentin, 22/12/2026 : plus de majoration le soir, le dimanche ni les jours fériés).
+export const tauxHoraire = euros(TAUX_HORAIRE);
 export const decompteTemps = "1 heure minimum, puis par quart d'heure";
 
 // ---------- Dépannage ----------
@@ -43,10 +41,10 @@ export const offreDepannage = {
     'Les pièces à changer sont en plus.',
     'Réparation longue : je vous donne d’abord un devis gratuit.',
   ],
-  horaires: [
-    { prestation: 'Du lundi au samedi', detail: '7h–19h', prix: parHeure(TAUX_HORAIRE) },
-    { prestation: 'Soir', detail: '19h–22h (+25 %)', prix: parHeure(TAUX_HORAIRE * 1.25) },
-    { prestation: 'Dimanche et jours fériés', detail: '7h–22h (+50 %)', prix: parHeure(TAUX_HORAIRE * 1.5) },
+  grille: [
+    { prestation: 'Journée, soir, dimanche et jours fériés', detail: '7 jours sur 7, 7h–22h', prix: parHeure(TAUX_HORAIRE) },
+    { prestation: 'Déplacement et devis', prix: 'Gratuits' },
+    { prestation: 'Pièces à changer', prix: 'En plus' },
   ] satisfies LigneTarif[],
   // Mis en avant sous la carte : c'est ce qui fait comprendre le tarif d'un coup d'œil.
   exemple: {

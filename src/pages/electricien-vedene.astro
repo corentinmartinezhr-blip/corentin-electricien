@@ -1,0 +1,113 @@
+---
+// Page locale : /electricien-vedene/ (recherche visée : « électricien Vedène »). Sujet propre à cette page : ajouter des prises, des lampes, un ventilateur.
+// Fonds alternés, du haut vers le bas ; le jaune et l'olive restent pour l'appel final.
+import Base from '../layouts/Base.astro';
+import IntroPage from '../components/IntroPage.astro';
+import Reperes from '../components/ville/Reperes.astro';
+import Recit from '../components/ville/Recit.astro';
+import Avis from '../components/Avis.astro';
+import Tarif from '../components/ville/Tarif.astro';
+import Questions from '../components/ville/Questions.astro';
+import AppelFinal from '../components/AppelFinal.astro';
+import { avis } from '../data/avis';
+import { entreprise } from '../data/entreprise';
+import { photosCorentin } from '../data/photos-corentin';
+import { photosCuisine } from '../data/photos-renovation-cuisine';
+import { decompteTemps, tauxHoraire } from '../data/tarifs';
+import { villes } from '../data/villes';
+
+const { nom, codePostal } = villes.vedene;
+const photoVentilateur = { dossier: '/realisations/renovation-cuisine', ...photosCuisine['terminee-08-brasseur-air-plafonnier'] };
+const avisChoisi = avis.filter((un) => un.auteur === 'Rudy S.');
+
+const reperes = [
+  {
+    icone: 'prise',
+    titre: 'Des prises au bon endroit',
+    texte:
+      "Fini les rallonges qui traînent. À côté d'une prise qui existe déjà, il faut environ 1 heure. Plus loin, je tire un nouveau fil et je vous fais un devis.",
+  },
+  {
+    icone: 'ampoule',
+    titre: 'De la lumière, dedans et dehors',
+    texte:
+      "Je change vos lampes et vos plafonniers. Dehors, je pose une lampe faite pour la pluie, qui peut s'allumer toute seule quand vous passez.",
+  },
+  {
+    icone: 'outils',
+    titre: 'Un ventilateur de plafond',
+    texte:
+      'Il remplace souvent une lampe : le fil est déjà là. Je vérifie que la fixation du plafond peut porter son poids.',
+  },
+] as const;
+
+const questions = [
+  {
+    question: 'Peut-on ajouter une prise sans casser le mur ?',
+    reponse:
+      'Souvent, oui. Le fil peut passer dans une petite goulotte, un cache en plastique posé le long de la plinthe. Si vous préférez un fil invisible, il faut creuser un peu le mur, puis reboucher.',
+  },
+  {
+    question: 'Mon plafond peut-il porter un ventilateur ?',
+    reponse:
+      "Je le vérifie avant de commencer. Un ventilateur bouge et pèse plus lourd qu'une lampe : il doit être vissé dans du solide, jamais seulement dans une plaque de plâtre.",
+  },
+  {
+    question: 'Que faut-il pour poser une lampe dehors ?',
+    reponse:
+      "Une lampe prévue pour l'extérieur et un fil électrique qui arrive jusque-là. Si le fil existe déjà, comptez environ 1 heure. Sinon, je vous fais un devis.",
+  },
+  {
+    question: 'Dois-je acheter le matériel moi-même ?',
+    reponse:
+      "Comme vous voulez. Je peux l'apporter, ou poser celui que vous avez choisi. Envoyez-moi une photo sur WhatsApp avant : je vous dis s'il convient.",
+  },
+];
+---
+
+<Base
+  title={`Électricien ${nom} (${codePostal}) | Prises, lumière, panne`}
+  description={`Prise à ajouter, lampe, ventilateur ou panne à ${nom} ? Je viens ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h à toute heure, déplacement et devis gratuits.`}
+>
+  <IntroPage
+    surtitre={nom}
+    titre={`Électricien à ${nom}`}
+    image={photoVentilateur}
+    alt="Ventilateur de plafond en bois en marche"
+    legende="Le ventilateur que j'ai posé chez moi."
+  >
+    <p>
+      Des multiprises partout, un coin trop sombre, une chambre trop chaude l'été ? J'ajoute ce qui manque chez vous, et je
+      répare aussi les pannes.
+    </p>
+    <p><strong>Déplacement et devis gratuits à {nom}. Je viens {entreprise.horaires}.</strong></p>
+  </IntroPage>
+  <Reperes
+    titre="Une maison plus pratique, sans gros travaux"
+    reperes={[...reperes]}
+    lien={{ url: '/installation-electrique-avignon/', texte: 'Voir tous les travaux et leur durée' }}
+  />
+  <Recit
+    surtitre="Qui vient chez vous"
+    titre="Bonjour, moi c'est Corentin"
+    photo={photosCorentin.miroir}
+    legende="Chez moi, après avoir refait ma cuisine."
+    lien={{ url: '/realisations/renovation-cuisine/', texte: 'Voir ma cuisine en photos' }}
+  >
+    <p>
+      J'ai refait toute l'électricité de ma cuisine : les prises, les lampes et le ventilateur de plafond. Je sais donc
+      ce que ça change, une prise au bon endroit.
+    </p>
+    <p>Chez vous, je regarde d'abord comment vous vivez dans la pièce. Ensuite, on choisit ensemble.</p>
+  </Recit>
+  <Avis
+    liste={avisChoisi}
+    titre="Cinq ventilateurs posés chez un client"
+    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
+  />
+  <Tarif titre="Un prix simple" brume>
+    Vous payez mon temps de travail ({decompteTemps}) et le matériel. Venir jusqu'à {nom} ne vous coûte rien.
+  </Tarif>
+  <Questions questions={questions} />
+  <AppelFinal titre={`Une prise, une lampe ou une panne à ${nom} ?`} devis />
+</Base>

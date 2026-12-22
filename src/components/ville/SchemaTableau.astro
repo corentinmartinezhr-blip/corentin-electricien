@@ -1,0 +1,66 @@
+---
+// Dessin simple d'un tableau électrique (page Le Pontet) : les trois sortes de boutons, sans jargon.
+const petits = [250, 290, 330, 370, 410];
+---
+
+<svg viewBox="0 0 480 210" role="img" aria-label="Dessin d'un tableau électrique : à gauche le bouton général, au milieu le bouton avec la touche Test, à droite les petits boutons, un par zone. L'un d'eux est baissé.">
+  <rect x="4" y="4" width="472" height="202" rx="14" class="fond"></rect>
+  <rect x="28" y="50" width="70" height="84" rx="6" class="bloc"></rect>
+  <rect x="53" y="62" width="20" height="28" rx="3" class="levier"></rect>
+  <rect x="128" y="50" width="90" height="84" rx="6" class="bloc"></rect>
+  <rect x="146" y="62" width="20" height="28" rx="3" class="levier"></rect>
+  <rect x="180" y="104" width="28" height="18" rx="3" class="test"></rect>
+  <text x="194" y="117" class="petit">Test</text>
+  {petits.map((x, i) => (
+    <Fragment>
+      <rect x={x} y="50" width="32" height="84" rx="6" class="bloc" />
+      <rect x={x + 8} y={i === 2 ? 94 : 62} width="16" height="28" rx="3" class={i === 2 ? 'baisse' : 'levier'} />
+    </Fragment>
+  ))}
+  <text x="63" y="166">Tout</text><text x="63" y="184">le logement</text>
+  <text x="173" y="166">Plusieurs</text><text x="173" y="184">pièces</text>
+  <text x="346" y="166">Une pièce ou un appareil</text><text x="346" y="184">(ici, un bouton est baissé)</text>
+  <text x="240" y="34" class="titre">Votre tableau électrique</text>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 36rem;
+    margin-top: 1.5rem;
+  }
+
+  text {
+    fill: var(--vert-olive);
+    font-size: 14px;
+    text-anchor: middle;
+  }
+
+  .titre {
+    font-weight: 700;
+  }
+
+  .petit {
+    font-size: 11px;
+  }
+
+  .fond {
+    fill: var(--blanc);
+    stroke: var(--bordure);
+  }
+
+  .bloc {
+    fill: var(--vert-brume);
+    stroke: var(--gris-pierre);
+  }
+
+  .levier {
+    fill: var(--vert-olive);
+  }
+
+  .baisse,
+  .test {
+    fill: var(--jaune-soleil);
+  }
+</style>

@@ -17,7 +17,7 @@ import { offreDepannage } from '../../data/tarifs';
           {[...offreDepannage.inclus, offreDepannage.promesse].map((point) => <li>{point}</li>)}
         </ul>
       </div>
-      <GrilleTarifs titre="Selon le moment (TTC)" lignes={offreDepannage.horaires} />
+      <GrilleTarifs titre="Le même prix à toute heure (TTC)" lignes={offreDepannage.grille} />
     </div>
     <div class="fond-olive exemple">
       <p class="exemple__titre">Exemple</p>

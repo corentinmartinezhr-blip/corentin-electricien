@@ -5,18 +5,20 @@ import { offreDepannage } from '../../data/tarifs';
 
 interface Props {
   titre: string;
+  /** Fond vert brume, pour alterner avec les sections voisines. */
+  brume?: boolean;
 }
 
-const { titre } = Astro.props;
+const { titre, brume = false } = Astro.props;
 ---
 
-<section class="section" aria-labelledby="tarif-titre">
+<section class:list={['section', { 'section--brume': brume }]} aria-labelledby="tarif-titre">
   <div class="conteneur">
     <span class="surtitre">Tarifs</span>
     <h2 id="tarif-titre">{titre}</h2>
     <p class="intro"><slot /></p>
     <div class="grille-tarif">
-      <GrilleTarifs titre="Dépannage (prix TTC)" lignes={offreDepannage.horaires} />
+      <GrilleTarifs titre="Dépannage (prix TTC)" lignes={offreDepannage.grille} />
     </div>
   </div>
 </section>

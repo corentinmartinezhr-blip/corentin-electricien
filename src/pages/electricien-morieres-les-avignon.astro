@@ -1,0 +1,112 @@
+---
+// Page locale : /electricien-morieres-les-avignon/ (recherche visée : « électricien Morières-lès-Avignon »). Sujet propre à cette page : plus d'eau chaude ou plus de chauffage (partie électrique seulement).
+// Fonds alternés, du haut vers le bas ; le jaune et l'olive restent pour l'appel final.
+import Base from '../layouts/Base.astro';
+import IntroPage from '../components/IntroPage.astro';
+import Reperes from '../components/ville/Reperes.astro';
+import Recit from '../components/ville/Recit.astro';
+import Avis from '../components/Avis.astro';
+import Tarif from '../components/ville/Tarif.astro';
+import Questions from '../components/ville/Questions.astro';
+import AppelFinal from '../components/AppelFinal.astro';
+import { avis } from '../data/avis';
+import { entreprise } from '../data/entreprise';
+import { photosCorentin } from '../data/photos-corentin';
+import { dossierTableau, photosTableau } from '../data/photos-remplacement-tableau';
+import { decompteTemps, offreDepannage, tauxHoraire } from '../data/tarifs';
+import { villes } from '../data/villes';
+
+const { nom, codePostal } = villes.morieres;
+const photoTableau = { dossier: dossierTableau, ...photosTableau['03-apres-ferme-deux-vues'] };
+const avisChoisi = avis.filter((un) => un.auteur === 'Maxime S.');
+
+const reperes = [
+  {
+    icone: 'eclair',
+    titre: "Plus d'eau chaude",
+    texte:
+      'Le chauffe-eau est un gros appareil électrique. Je cherche si le courant lui arrive bien, puis ce qui ne marche plus dans sa partie électrique.',
+  },
+  {
+    icone: 'radiateur',
+    titre: 'Un radiateur reste froid',
+    texte:
+      "Le problème vient parfois du radiateur, parfois du fil ou du thermostat, le bouton qui règle la chaleur. Je teste avant de vous parler d'en changer.",
+  },
+  {
+    icone: 'outils',
+    titre: 'Réparer avant de remplacer',
+    texte:
+      "Si une pièce suffit, je change la pièce. Si l'appareil est trop vieux, je vous le dis simplement, avec le prix.",
+  },
+] as const;
+
+const questions = [
+  {
+    question: 'Chauffe-eau en panne : électricien ou plombier ?',
+    reponse:
+      "S'il y a une fuite, appelez un plombier. S'il n'y a pas de fuite et que l'eau reste froide, la panne est souvent électrique : je peux chercher. Si la réparation touche à l'eau, je vous le dis et vous saurez qui appeler.",
+  },
+  {
+    question: 'Que regarder avant de vous appeler ?',
+    reponse:
+      "Regardez votre tableau électrique, sans rien démonter. Si le bouton du chauffe-eau ou du chauffage est baissé, remontez-le une seule fois. S'il redescend, laissez-le baissé et appelez-moi.",
+  },
+  {
+    question: 'Pourquoi mon eau est-elle tiède ?',
+    reponse:
+      'Il y a plusieurs raisons : un réglage trop bas, du calcaire, ou un chauffe-eau qui ne chauffe pas assez longtemps la nuit. Je vérifie le côté électrique et je vous explique ce que je trouve.',
+  },
+  {
+    question: 'Pouvez-vous remplacer un radiateur électrique ?',
+    reponse:
+      "Oui. Il faut environ 1 heure quand le nouveau radiateur se branche au même endroit. Avant d'acheter, demandez-moi quelle puissance choisir pour la pièce.",
+  },
+];
+---
+
+<Base
+  title={`Électricien ${nom} (${codePostal}) | Dépannage`}
+  description={`Plus d'eau chaude ou de chauffage à ${nom} ? Je cherche la panne électrique, ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h, déplacement et devis gratuits.`}
+>
+  <IntroPage
+    surtitre={nom}
+    titre={`Électricien à ${nom}`}
+    image={photosCorentin.portrait}
+    alt={photosCorentin.portrait.alt}
+  >
+    <p>
+      La douche est froide ce matin ? Un radiateur ne chauffe plus ? Je cherche la panne électrique et je vous explique
+      tout, simplement. J'arrive {entreprise.delai}.
+    </p>
+    <p><strong>{offreDepannage.promesse}</strong></p>
+  </IntroPage>
+  <Reperes
+    titre="Retrouver l'eau chaude et le chauffage"
+    reperes={[...reperes]}
+    lien={{ url: '/depannage-electrique-avignon/', texte: 'Voir les autres pannes que je répare' }}
+  />
+  <Recit
+    surtitre="Comment je cherche"
+    titre="Je commence toujours par le tableau électrique"
+    photo={photoTableau}
+    legende="Un tableau que j'ai posé à Villeneuve-lès-Avignon."
+  >
+    <p>
+      Le chauffe-eau et les radiateurs ont chacun leur bouton dans le tableau. C'est le premier endroit où je regarde :
+      le courant part-il bien de là ?
+    </p>
+    <p>Ensuite, je suis le fil jusqu'à l'appareil. Je mesure à chaque étape, donc je ne change rien au hasard.</p>
+  </Recit>
+  <Avis
+    liste={avisChoisi}
+    titre="Un chauffe-eau réparé dans l'heure"
+    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
+  />
+  <Tarif titre="Le même prix, même un dimanche d'hiver" brume>
+    Une panne de chauffage n'attend pas le lundi, et le prix ne change pas. Je compte le temps passé ({decompteTemps}),
+    puis les pièces.
+  </Tarif>
+  <Questions questions={questions} />
+  <AppelFinal titre="Plus d'eau chaude ou de chauffage ?" />
+</Base>

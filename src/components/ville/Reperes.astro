@@ -1,0 +1,57 @@
+---
+// Pages de ville : le sujet de la page, en trois repères courts. Chaque page écrit les siens (pas de texte en double).
+// Le slot reçoit un complément facultatif (ex. le dessin du tableau électrique sur la page Le Pontet).
+import Icone from '../Icone.astro';
+
+interface Props {
+  titre: string;
+  reperes: { icone: 'eclair' | 'prise' | 'ampoule' | 'radiateur' | 'outils' | 'devis' | 'bouclier'; titre: string; texte: string }[];
+  /** Vers la page Dépannage ou Installation : le détail et tous les prix y sont. */
+  lien: { url: string; texte: string };
+}
+
+const { titre, reperes, lien } = Astro.props;
+---
+
+<section class="section" aria-labelledby="reperes-titre">
+  <div class="conteneur">
+    <span class="surtitre">Comment je vous aide</span>
+    <h2 id="reperes-titre">{titre}</h2>
+    <slot />
+    <ul class="liste-nue reperes" role="list">
+      {
+        reperes.map((repere) => (
+          <li class="carte">
+            <span class="pastille-icone">
+              <Icone nom={repere.icone} taille={24} />
+            </span>
+            <h3>{repere.titre}</h3>
+            <p>{repere.texte}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="reperes__lien" href={lien.url}>{lien.texte}</a>
+  </div>
+</section>
+
+<style>
+  .reperes {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .reperes__lien {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 48rem) {
+    .reperes {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
+</style>

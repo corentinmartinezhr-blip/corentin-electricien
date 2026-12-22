@@ -4,12 +4,14 @@ import ListeQuestions from '../ListeQuestions.astro';
 
 interface Props {
   questions: { question: string; reponse: string }[];
+  /** Fond vert brume, pour alterner avec les sections voisines. */
+  brume?: boolean;
 }
 
-const { questions } = Astro.props;
+const { questions, brume = false } = Astro.props;
 ---
 
-<section class="section section--brume" aria-labelledby="questions-titre">
+<section class:list={['section', { 'section--brume': brume }]} aria-labelledby="questions-titre">
   <div class="conteneur">
     <span class="surtitre">Questions fréquentes</span>
     <h2 id="questions-titre">Vos questions</h2>

@@ -1,0 +1,101 @@
+---
+// Page locale : /electricien-entraigues-sur-la-sorgue/ (recherche visée : « électricien Entraigues-sur-la-Sorgue »). Sujet propre à cette page : la lumière des parties communes, pour les syndics et les habitants.
+// Fonds alternés, du haut vers le bas ; le jaune et l'olive restent pour l'appel final.
+import Base from '../layouts/Base.astro';
+import IntroPage from '../components/IntroPage.astro';
+import Reperes from '../components/ville/Reperes.astro';
+import Recit from '../components/ville/Recit.astro';
+import Avis from '../components/Avis.astro';
+import Tarif from '../components/ville/Tarif.astro';
+import Questions from '../components/ville/Questions.astro';
+import AppelFinal from '../components/AppelFinal.astro';
+import { avis } from '../data/avis';
+import { entreprise } from '../data/entreprise';
+import { photosCorentin } from '../data/photos-corentin';
+import { decompteTemps, tauxHoraire } from '../data/tarifs';
+import { villes } from '../data/villes';
+
+const { nom, codePostal } = villes.entraigues;
+const avisChoisi = avis.filter((un) => un.auteur === 'MADO Home Services');
+
+const reperes = [
+  {
+    icone: 'ampoule',
+    titre: 'La lumière revient',
+    texte:
+      "Hall, escalier, couloir, parking : je cherche pourquoi c'est éteint. Une ampoule, un fil, un détecteur ou la minuterie, le bouton qui éteint tout seul.",
+  },
+  {
+    icone: 'devis',
+    titre: 'Un compte rendu écrit',
+    texte:
+      "Après mon passage, vous recevez un texte clair : ce que j'ai trouvé, ce que j'ai fait et ce qu'il faut surveiller. Vous pouvez le transmettre aux habitants.",
+  },
+  {
+    icone: 'outils',
+    titre: 'Des conseils pour la suite',
+    texte:
+      'Je regarde aussi ce qui est autour : lampes abîmées, rouille, éclairage qui consomme trop. Je vous le signale, et vous décidez.',
+  },
+] as const;
+
+const questions = [
+  {
+    question: 'La lumière du hall est en panne : qui doit appeler ?',
+    reponse:
+      "Le plus souvent, c'est le syndic qui commande les travaux des parties communes. Si vous êtes habitant, prévenez-le et donnez-lui mon numéro. Je peux lui envoyer un devis.",
+  },
+  {
+    question: 'Travaillez-vous avec les syndics et les agences ?',
+    reponse:
+      'Oui. Je peux passer voir la panne, envoyer un devis, puis une facture et un compte rendu. Une seule personne vous répond du début à la fin : moi.',
+  },
+  {
+    question: "Peut-on passer l'immeuble en lampes LED ?",
+    reponse:
+      'Oui, et on peut le faire en une ou plusieurs fois. Je compte les lampes, je regarde si elles peuvent être gardées, et je vous fais un devis gratuit.',
+  },
+  {
+    question: 'Venez-vous aussi chez les particuliers ?',
+    reponse: 'Oui, pour une panne comme pour des travaux, en maison ou en appartement. Le déplacement est gratuit.',
+  },
+];
+---
+
+<Base
+  title={`Électricien ${nom} (${codePostal})`}
+  description={`Hall dans le noir, minuterie ou panne chez vous à ${nom} : ${entreprise.horairesCourts}, ${tauxHoraire} TTC/h. Compte rendu écrit, déplacement gratuit.`}
+>
+  <IntroPage surtitre={nom} titre={`Électricien à ${nom}`} image={photosCorentin.velo} alt={photosCorentin.velo.alt}>
+    <p>
+      Un hall dans le noir, une minuterie qui ne marche plus, des habitants qui se plaignent ? Je remets la lumière dans les
+      parties communes, et je dépanne aussi chez vous.
+    </p>
+    <p><strong>Syndic, propriétaire ou locataire : je réponds {entreprise.horaires}.</strong></p>
+  </IntroPage>
+  <Reperes
+    titre="Pour les immeubles et les résidences"
+    reperes={[...reperes]}
+    lien={{ url: '/contact/', texte: 'Demander un devis pour un immeuble' }}
+  />
+  <Recit surtitre={`Un dépannage à ${nom}`} titre="Un hall sans lumière depuis une semaine">
+    <p>
+      Dans une résidence de la ville, le hall était dans le noir. Au tableau électrique, le bouton des lampes était baissé.
+      J'ai remis le courant et la lumière est revenue.
+    </p>
+    <p>
+      Je ne me suis pas arrêté là. J'ai aussi regardé les fils et les lampes. J'ai trouvé des fils rongés par des
+      rongeurs et une lampe abîmée. Tout était écrit dans le compte rendu.
+    </p>
+  </Recit>
+  <Avis
+    liste={avisChoisi}
+    titre="L'avis d'un professionnel de la location"
+    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas où était le logement."
+  />
+  <Tarif titre="Un prix facile à présenter aux copropriétaires" brume>
+    Un seul prix de l'heure, {decompteTemps}. Les pièces sont en plus, et le déplacement jusqu'à {nom} est gratuit.
+  </Tarif>
+  <Questions questions={questions} />
+  <AppelFinal titre="Une panne dans l'immeuble ou chez vous ?" devis />
+</Base>

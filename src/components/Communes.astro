@@ -1,0 +1,20 @@
+---
+// Les villes de la zone d'intervention, en étiquettes. Chaque ville mène à sa page, quand elle en a une.
+import { communes } from '../data/entreprise';
+import { pageDeVille } from '../data/villes';
+---
+
+<ul class="liste-nue etiquettes communes" role="list">
+  {
+    communes.map((commune) => {
+      const page = pageDeVille(commune);
+      return <li>{page ? <a href={page}>{commune}</a> : commune}</li>;
+    })
+  }
+</ul>
+
+<style>
+  .communes {
+    margin-top: 1.75rem;
+  }
+</style>
