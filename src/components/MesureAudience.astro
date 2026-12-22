@@ -20,11 +20,12 @@ const MATOMO = { url: 'https://stats.corentin-electricien.fr/', site: '1' };
   document.head.appendChild(script);
 
   // Les contacts obtenus grâce au site : le chiffre qui compte vraiment.
+  // window._paq (et pas _paq) : une fois chargé, Matomo remplace window._paq ; l'ancienne liste n'est plus lue.
   document.addEventListener('click', function (evenement) {
     var lien = evenement.target.closest && evenement.target.closest('a[href^="tel:"], a[href*="wa.me"]');
-    if (lien) _paq.push(['trackEvent', 'Contact', lien.href.indexOf('tel:') === 0 ? 'Appel' : 'WhatsApp']);
+    if (lien) window._paq.push(['trackEvent', 'Contact', lien.href.indexOf('tel:') === 0 ? 'Appel' : 'WhatsApp']);
   });
   document.addEventListener('submit', function (evenement) {
-    if (evenement.target.matches('form[action="/contact/envoyer.php"]')) _paq.push(['trackEvent', 'Contact', 'Formulaire']);
+    if (evenement.target.matches('form[action="/contact/envoyer.php"]')) window._paq.push(['trackEvent', 'Contact', 'Formulaire']);
   });
 </script>
