@@ -1,0 +1,70 @@
+---
+// Pages de ville : les deux services, en bref. Le détail et tous les prix restent sur leurs pages.
+// Chaque page de ville écrit ses propres textes : jamais le même paragraphe sur deux pages (Google pénalise les doublons).
+import Icone from '../Icone.astro';
+
+interface Props {
+  titre: string;
+  depannage: string;
+  installation: string;
+}
+
+const { titre, depannage, installation } = Astro.props;
+
+const services = [
+  {
+    icone: 'eclair',
+    titre: 'Une panne à réparer',
+    texte: depannage,
+    lien: { url: '/depannage-electrique-avignon/', texte: 'Le dépannage et ses tarifs' },
+  },
+  {
+    icone: 'prise',
+    titre: 'Des travaux à faire',
+    texte: installation,
+    lien: { url: '/installation-electrique-avignon/', texte: "L'installation et ses tarifs" },
+  },
+] as const;
+---
+
+<section class="section" aria-labelledby="services-titre">
+  <div class="conteneur">
+    <span class="surtitre">Mes services</span>
+    <h2 id="services-titre">{titre}</h2>
+    <ul class="liste-nue services" role="list">
+      {
+        services.map((service) => (
+          <li class="carte">
+            <span class="pastille-icone">
+              <Icone nom={service.icone} taille={24} />
+            </span>
+            <h3>{service.titre}</h3>
+            <p>{service.texte}</p>
+            <a href={service.lien.url}>{service.lien.texte}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .services a {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 48rem) {
+    .services {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+// Pages de ville : questions propres à la ville, écrites par la page. Les questions sur les pannes restent sur Dépannage.
+import ListeQuestions from '../ListeQuestions.astro';
+
+interface Props {
+  questions: { question: string; reponse: string }[];
+}
+
+const { questions } = Astro.props;
+---
+
+<section class="section section--brume" aria-labelledby="questions-titre">
+  <div class="conteneur">
+    <span class="surtitre">Questions fréquentes</span>
+    <h2 id="questions-titre">Vos questions</h2>
+    <ListeQuestions questions={questions} />
+  </div>
+</section>

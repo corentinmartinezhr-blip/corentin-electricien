@@ -1,5 +1,5 @@
 ---
-import { communes, entreprise } from '../../data/entreprise';
+import { communes, entreprise, pageVilleneuve } from '../../data/entreprise';
 ---
 
 <section class="section" aria-labelledby="zone-titre">
@@ -13,11 +13,18 @@ import { communes, entreprise } from '../../data/entreprise';
     <ul class="liste-nue etiquettes communes" role="list">
       {communes.map((commune) => <li>{commune}</li>)}
     </ul>
+    <p class="autre-rive">
+      Vous habitez de l'autre côté du Rhône ? <a href={pageVilleneuve}>Électricien à Villeneuve et aux Angles</a>
+    </p>
   </div>
 </section>
 
 <style>
   .communes {
     margin-top: 1.75rem;
+  }
+
+  .autre-rive {
+    margin: 1.5rem 0 0;
   }
 </style>

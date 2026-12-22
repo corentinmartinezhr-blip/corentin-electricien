@@ -61,3 +61,10 @@ export const hebergeur = {
 // Médiateur de la consommation (obligatoire pour un professionnel qui travaille pour des particuliers).
 // À RENSEIGNER dès l'adhésion ({ nom, site }) : la section apparaîtra seule dans les mentions légales.
 export const mediateur: { nom: string; site: string } | null = null;
+
+// Les deux communes de la rive droite du Rhône (Gard), réunies sur une page : /electricien-villeneuve-les-avignon-les-angles/.
+export const pageVilleneuve = '/electricien-villeneuve-les-avignon-les-angles/';
+export const villesGard = {
+  villeneuve: { nom: 'Villeneuve-lès-Avignon', codePostal: '30400' },
+  lesAngles: { nom: 'Les Angles', codePostal: '30133' },
+};

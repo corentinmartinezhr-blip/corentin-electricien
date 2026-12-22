@@ -1,0 +1,62 @@
+---
+// Pages de ville : un vrai chantier fait dans la ville (preuve locale). Texte court écrit par la page (slot) ;
+// le récit complet n'est que sur la page du chantier.
+interface Props {
+  surtitre: string;
+  titre: string;
+  lien: string;
+  dossier: string;
+  photo: { fichier: string; largeur: number; hauteur: number; alt: string };
+}
+
+const { surtitre, titre, lien, dossier, photo } = Astro.props;
+---
+
+<section class="section section--brume" aria-labelledby="chantier-titre">
+  <div class="conteneur chantier">
+    <div>
+      <span class="surtitre">{surtitre}</span>
+      <h2 id="chantier-titre">{titre}</h2>
+      <slot />
+      <a class="chantier__lien" href={lien}>Voir ce chantier en photos</a>
+    </div>
+    <img
+      src={`${dossier}/${photo.fichier}-960.webp`}
+      alt={photo.alt}
+      width={photo.largeur}
+      height={photo.hauteur}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</section>
+
+<style>
+  .chantier {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .chantier :global(p) {
+    max-width: 40rem;
+  }
+
+  .chantier__lien {
+    font-weight: 700;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--rayon);
+  }
+
+  @media (min-width: 48rem) {
+    .chantier {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+    }
+  }
+</style>

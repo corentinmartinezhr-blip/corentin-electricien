@@ -2,7 +2,7 @@
 // Zone d'intervention de la page Dépannage. « Intra-muros » ajouté à la demande de Corentin (28/11/2026) :
 // beaucoup d'habitants du centre savent que des artisans évitent d'y venir ; à vélo, Corentin y va sans souci.
 // Lien vers le chantier de Villeneuve : une vraie intervention de l'autre côté du Rhône (preuve + lien interne).
-import { communes, entreprise } from '../../data/entreprise';
+import { communes, entreprise, pageVilleneuve } from '../../data/entreprise';
 ---
 
 <section class="section section--brume" aria-labelledby="zone-depannage-titre">
@@ -20,6 +20,7 @@ import { communes, entreprise } from '../../data/entreprise';
     <p class="exemple-chantier">
       Un exemple de l'autre côté du Rhône :
       <a href="/realisations/remplacement-tableau-electrique/">un tableau électrique remplacé à Villeneuve-lès-Avignon</a>.
+      Voir aussi <a href={pageVilleneuve}>votre électricien à Villeneuve et aux Angles</a>.
     </p>
   </div>
 </section>

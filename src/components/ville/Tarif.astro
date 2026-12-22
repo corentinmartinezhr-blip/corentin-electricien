@@ -1,0 +1,29 @@
+---
+// Pages de ville : le tarif du dépannage, le même partout (données : src/data/tarifs.ts).
+import GrilleTarifs from '../GrilleTarifs.astro';
+import { offreDepannage } from '../../data/tarifs';
+
+interface Props {
+  titre: string;
+}
+
+const { titre } = Astro.props;
+---
+
+<section class="section" aria-labelledby="tarif-titre">
+  <div class="conteneur">
+    <span class="surtitre">Tarifs</span>
+    <h2 id="tarif-titre">{titre}</h2>
+    <p class="intro"><slot /></p>
+    <div class="grille-tarif">
+      <GrilleTarifs titre="Dépannage (prix TTC)" lignes={offreDepannage.horaires} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .grille-tarif {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+  }
+</style>

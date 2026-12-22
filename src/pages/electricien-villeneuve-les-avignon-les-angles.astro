@@ -1,0 +1,90 @@
+---
+// Page locale : /electricien-villeneuve-les-avignon-les-angles/ (recherches visées : « électricien Villeneuve-lès-Avignon »,
+// « électricien Les Angles »). Une seule page pour les deux communes voisines (audit du 22/12/2026).
+// Uniquement des faits déjà validés sur le site ; le récit du chantier reste sur sa propre page, on y mène par un lien.
+// Fonds alternés : brume (haut), ivoire (services), brume (chantier), ivoire (tarif), brume (FAQ), puis olive.
+import Base from '../layouts/Base.astro';
+import IntroPage from '../components/IntroPage.astro';
+import Services from '../components/ville/Services.astro';
+import Chantier from '../components/ville/Chantier.astro';
+import Tarif from '../components/ville/Tarif.astro';
+import Questions from '../components/ville/Questions.astro';
+import AppelFinal from '../components/AppelFinal.astro';
+import { entreprise, villesGard } from '../data/entreprise';
+import { dossierTableau, photosTableau } from '../data/photos-remplacement-tableau';
+import { decompteTemps, offreDepannage, tauxInstallation } from '../data/tarifs';
+
+const { villeneuve, lesAngles } = villesGard;
+
+const photoVelo = {
+  dossier: '/photos',
+  fichier: 'corentin-velo-electrique-rocher-des-doms-avignon',
+  largeur: 1700,
+  hauteur: 956,
+};
+
+const questions = [
+  {
+    question: 'Faites-vous payer le déplacement depuis Avignon ?',
+    reponse: `Non. Le déplacement est gratuit à ${villeneuve.nom} (${villeneuve.codePostal}) et aux Angles (${lesAngles.codePostal}). Le devis aussi.`,
+  },
+  {
+    question: 'En combien de temps pouvez-vous venir à Villeneuve ou aux Angles ?',
+    reponse: `J'arrive ${entreprise.delai}. ${entreprise.delaiRapide}`,
+  },
+  {
+    question: "Ma maison est ancienne et mes prises n'ont pas de terre : que faire ?",
+    reponse:
+      "C'est un vrai risque, et ça se corrige. Je viens voir votre installation, je vous explique ce qu'il faut changer et je vous donne un devis gratuit.",
+  },
+  {
+    question: 'Venez-vous pour un tout petit travail ?',
+    reponse:
+      'Oui, même pour changer une seule prise. Je compte 1 heure minimum : si vous avez plusieurs petites choses à faire, regroupez-les, je compte le temps total.',
+  },
+];
+---
+
+<Base
+  title={`Électricien ${villeneuve.nom} et ${lesAngles.nom}`}
+  description={`Panne ou petits travaux à ${villeneuve.nom} et aux Angles : j'arrive en moins de 24 h, ${entreprise.horairesCourts}. Déplacement et devis gratuits.`}
+>
+  <IntroPage
+    surtitre="Villeneuve et Les Angles"
+    titre={`Électricien à ${villeneuve.nom} et aux Angles`}
+    image={photoVelo}
+    alt="Corentin, électricien, debout à côté de son vélo électrique chargé de sacoches, au-dessus du Rhône"
+  >
+    <p>
+      Une panne, une prise à ajouter, un vieux tableau à changer ? Je traverse le Rhône {entreprise.deplacement} et
+      j'arrive {entreprise.delai}.
+    </p>
+    <p>
+      <strong>{entreprise.horaires}. Déplacement et devis gratuits. {offreDepannage.promesse}</strong>
+    </p>
+  </IntroPage>
+  <Services
+    titre="Un électricien pour la panne comme pour les travaux"
+    depannage="Tout s'est éteint, un disjoncteur saute, une prise chauffe : je cherche d'où ça vient et je répare."
+    installation={`Prises, lampes, radiateurs, VMC, tableau électrique : vous connaissez le prix avant que je commence (${tauxInstallation} de l'heure, plus le matériel).`}
+  />
+  <Chantier
+    surtitre="Un chantier à Villeneuve"
+    titre="Des prises plus sûres dans une vieille maison"
+    lien="/realisations/remplacement-tableau-electrique/"
+    dossier={dossierTableau}
+    photo={photosTableau['04-apres-ouvert-cables-ranges']}
+  >
+    <p>
+      À {villeneuve.nom}, un client avait des prises à 2 trous, sans terre. La terre, c'est le fil qui vous protège
+      quand un appareil a un défaut.
+    </p>
+    <p>J'ai changé le tableau électrique de l'étage, ajouté la terre partout et posé de nouvelles prises.</p>
+  </Chantier>
+  <Tarif titre="Le même prix des deux côtés du Rhône">
+    Le déplacement est gratuit à Villeneuve et aux Angles, comme à Avignon. Vous payez mon temps de travail
+    ({decompteTemps}) et les pièces à changer.
+  </Tarif>
+  <Questions questions={questions} />
+  <AppelFinal titre="Un problème électrique à Villeneuve ou aux Angles ?" devis />
+</Base>

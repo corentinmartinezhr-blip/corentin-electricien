@@ -13,12 +13,12 @@ import Tarifs from '../components/installation/Tarifs.astro';
 import FaqInstallation from '../components/installation/FaqInstallation.astro';
 import AppelFinal from '../components/AppelFinal.astro';
 import { entreprise } from '../data/entreprise';
-import { tauxInstallation } from '../data/tarifs';
+import { tauxHoraires } from '../data/tarifs';
 ---
 
 <Base
-  title="Installation électrique à Avignon : prix | Corentin"
-  description={`Prises, éclairage, radiateurs, détecteurs de fumée, interphone, prise voiture électrique à Avignon. ${tauxInstallation} de l'heure, déplacement et devis gratuits.`}
+  title={`Installation électrique à Avignon | Devis gratuit, ${tauxHoraires.jour}/h`}
+  description="Prises, éclairage, radiateurs, VMC, tableau électrique : vos travaux à Avignon, avec un prix connu avant de commencer. Déplacement et devis gratuits."
 >
   <IntroPage
     surtitre="Installation électrique"
