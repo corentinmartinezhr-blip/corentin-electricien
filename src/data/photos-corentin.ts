@@ -16,6 +16,14 @@ export const photosCorentin = {
     hauteur: 1290,
     alt: 'Corentin attache ses outils sur son vélo électrique, le soir',
   },
+  // Accord de la cliente donné à Corentin (22/12/2026). Ne jamais dire son nom ni son adresse.
+  echelle: {
+    dossier: '/photos',
+    fichier: 'corentin-echelle-pose-grille',
+    largeur: 1333,
+    hauteur: 1000,
+    alt: 'Corentin sur une échelle, lampe frontale sur la tête, pose une grille sur un mur',
+  },
   portrait: {
     dossier: '/portrait',
     fichier: 'corentin',
