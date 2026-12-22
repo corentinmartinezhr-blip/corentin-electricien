@@ -1,0 +1,38 @@
+---
+// Trois preuves courtes sous les boutons du haut de page : avis, diplôme, assurance. Un client qui arrive d'une annonce
+// ou d'une réponse d'IA les voit sans chercher. Données : src/data/avis.ts et src/data/entreprise.ts.
+import { bilanEnPhrase } from '../data/avis';
+import { entreprise, garanties } from '../data/entreprise';
+---
+
+<ul class="liste-nue preuves" role="list">
+  <li><a href={entreprise.ficheGoogle} rel="noopener">{bilanEnPhrase}</a></li>
+  <li>{garanties.diplome}</li>
+  {garanties.assurancesSignees && <li>Garantie décennale {garanties.assureur}</li>}
+</ul>
+
+<style>
+  .preuves {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin-top: 1.25rem;
+    color: var(--gris-pierre);
+    font-size: 0.9375rem;
+  }
+
+  /* Ordinateur : un peu plus petit, pour tenir sur une seule ligne. */
+  @media (min-width: 48rem) {
+    .preuves {
+      column-gap: 1rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  li::before {
+    content: '✓';
+    margin-right: 0.4rem;
+    color: var(--ocre);
+    font-weight: 700;
+  }
+</style>

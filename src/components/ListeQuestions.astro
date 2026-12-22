@@ -1,6 +1,7 @@
 ---
 // Liste de questions-réponses dépliables (accueil et page Dépannage), sans JavaScript (<details>).
-// Une question supplémentaire avec du contenu riche (lien, numéro) peut être ajoutée par le slot.
+// Une question supplémentaire avec du contenu riche (lien, numéro) peut être ajoutée par le slot, à la fin ou au « debut ».
+// Chaque question est un intertitre (h3) : les moteurs et les lecteurs d'écran la repèrent dans la page.
 interface Props {
   questions: { question: string; reponse: string }[];
 }
@@ -9,10 +10,11 @@ const { questions } = Astro.props;
 ---
 
 <div class="faq">
+  <slot name="debut" />
   {
     questions.map(({ question, reponse }) => (
       <details>
-        <summary>{question}</summary>
+        <summary><h3>{question}</h3></summary>
         <p>{reponse}</p>
       </details>
     ))
@@ -40,6 +42,12 @@ const { questions } = Astro.props;
     font-weight: 700;
     list-style: none;
     cursor: pointer;
+  }
+
+  .faq :global(summary h3) {
+    margin: 0;
+    font: inherit;
+    text-wrap: wrap;
   }
 
   .faq :global(summary::-webkit-details-marker) {

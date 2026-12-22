@@ -5,13 +5,13 @@ export const photosCuisine = {
     "fichier": "renovation-cuisine-terminee-21-ensemble-evier-plaque-lave-vaisselle",
     "largeur": 1920,
     "hauteur": 1080,
-    "alt": "Cuisine rénovée : évier en céramique, plaque de cuisson, lave-vaisselle et plan de travail en bois en forme de L"
+    "alt": "Cuisine rénovée : évier en céramique, plaque de cuisson, lave-vaisselle et plan de travail en bois en forme de L"
   },
   "avant-01-ancienne-cuisine": {
     "fichier": "renovation-cuisine-avant-01-ancienne-cuisine",
     "largeur": 1920,
     "hauteur": 1440,
-    "alt": "L'ancienne cuisine avant les travaux : meubles gris, évier, plaque et four sur un seul mur"
+    "alt": "L'ancienne cuisine avant les travaux : meubles gris, évier, plaque et four sur un seul mur"
   },
   "avant-02-reprise-arche-sejour": {
     "fichier": "renovation-cuisine-avant-02-reprise-arche-sejour",
@@ -23,31 +23,31 @@ export const photosCuisine = {
     "fichier": "renovation-cuisine-depose-01-credence-et-evier-retires",
     "largeur": 1920,
     "hauteur": 1440,
-    "alt": "Dépose : la crédence et l'évier sont retirés"
+    "alt": "Dépose : la crédence et l'évier sont retirés"
   },
   "depose-02-four-retire": {
     "fichier": "renovation-cuisine-depose-02-four-retire",
     "largeur": 1920,
     "hauteur": 1440,
-    "alt": "Dépose : le four est retiré, les portes des meubles sont ouvertes"
+    "alt": "Dépose : le four est retiré, les portes des meubles sont ouvertes"
   },
   "depose-03-plaque-de-cuisson-retiree": {
     "fichier": "renovation-cuisine-depose-03-plaque-de-cuisson-retiree",
     "largeur": 1920,
     "hauteur": 1440,
-    "alt": "Dépose : la plaque de cuisson est enlevée"
+    "alt": "Dépose : la plaque de cuisson est enlevée"
   },
   "depose-04-plan-de-travail-et-caissons-retires": {
     "fichier": "renovation-cuisine-depose-04-plan-de-travail-et-caissons-retires",
     "largeur": 1920,
     "hauteur": 1440,
-    "alt": "Dépose : le plan de travail est enlevé et les meubles sont démontés"
+    "alt": "Dépose : le plan de travail est enlevé et les meubles sont démontés"
   },
   "depose-05-mur-mis-a-nu-reseaux-apparents": {
     "fichier": "renovation-cuisine-depose-05-mur-mis-a-nu-reseaux-apparents",
     "largeur": 1920,
     "hauteur": 1440,
-    "alt": "Mur mis à nu : les tuyaux et les câbles électriques sont visibles"
+    "alt": "Mur mis à nu : les tuyaux et les câbles électriques sont visibles"
   },
   "electricite-00a-passage-gaines-point-lumineux-plafond": {
     "fichier": "renovation-cuisine-electricite-00a-passage-gaines-point-lumineux-plafond",
@@ -197,7 +197,7 @@ export const photosCuisine = {
     "fichier": "renovation-cuisine-terminee-17-vue-plan-de-travail-vers-salon",
     "largeur": 1920,
     "hauteur": 1080,
-    "alt": "Depuis le plan de travail en L, on voit le salon et la table"
+    "alt": "Cuisine rénovée par Corentin, électricien à Avignon : plan de travail en bois et vue sur la table du salon"
   },
   "terminee-22-colonne-et-mur-four": {
     "fichier": "renovation-cuisine-terminee-22-colonne-et-mur-four",
@@ -209,7 +209,7 @@ export const photosCuisine = {
     "fichier": "renovation-cuisine-terminee-11-deux-arches-vue-salon",
     "largeur": 1920,
     "hauteur": 1080,
-    "alt": "Les deux arches vues depuis le salon : l'entrée et la cuisine"
+    "alt": "Les deux arches vues depuis le salon : l'entrée et la cuisine"
   },
   "terminee-12-arche-ouverture-cuisine": {
     "fichier": "renovation-cuisine-terminee-12-arche-ouverture-cuisine",
@@ -233,7 +233,7 @@ export const photosCuisine = {
     "fichier": "renovation-cuisine-terminee-23-meubles-hauts-ouverts-rangement",
     "largeur": 1080,
     "hauteur": 1920,
-    "alt": "Meubles hauts ouverts : vaisselle rangée au-dessus de l'évier"
+    "alt": "Meubles hauts ouverts : vaisselle rangée au-dessus de l'évier"
   },
   "terminee-05-credence-prises-eclairage-led": {
     "fichier": "renovation-cuisine-terminee-05-credence-prises-eclairage-led",

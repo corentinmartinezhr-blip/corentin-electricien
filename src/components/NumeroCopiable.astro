@@ -17,9 +17,8 @@ const { class: classe } = Astro.props;
   aria-label={`${entreprise.telephoneAffiche}, copier le numéro`}
 >
   {entreprise.telephoneAffiche}
-</button>
-
-<style>
+</button><style>
+  /* « <style> » collé au bouton exprès : un retour à la ligne ici ajouterait une espace avant la virgule qui suit. */
   .numero-copiable {
     position: relative;
     display: inline;

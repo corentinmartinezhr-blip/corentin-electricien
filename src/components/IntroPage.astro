@@ -1,6 +1,7 @@
 ---
 // Haut de page des pages intérieures (Dépannage, Installation…) :
-// fil d'Ariane, surtitre, H1, accroche, boutons et image facultative à droite.
+// fil d'Ariane, surtitre, H1, accroche, boutons, preuves et image facultative à droite.
+// La première phrase de l'accroche donne la ville, le prix et le délai : ChatGPT garde surtout le H1 et ce qui le suit.
 // Image : soit un fichier de src/assets (optimisé par Astro), soit le chemin d'un WebP
 // déjà compressé par Corentin dans public/ (servi tel quel, sans recompression).
 // Chemin simple = WebP de 1920 × 1080 (public/realisations/). Photo de chantier = objet { dossier, fichier, largeur,
@@ -8,6 +9,9 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import BoutonContact from './BoutonContact.astro';
+import FilAriane from './FilAriane.astro';
+import Preuves from './Preuves.astro';
+import { srcsetPhoto } from '../data/photos';
 
 interface PhotoChantier {
   dossier: string;
@@ -21,6 +25,10 @@ interface PhotoChantier {
 interface Props {
   surtitre: string;
   titre: string;
+  /** Nom de la page dans le fil d'Ariane (le surtitre, par défaut). */
+  fil?: string;
+  /** Avis, diplôme et assurance sous les boutons : pages de services et de villes. */
+  preuves?: boolean;
   image?: ImageMetadata | string | PhotoChantier;
   alt?: string;
   /** Sous l'image : à remplir quand la photo vient d'un autre lieu que la ville de la page. */
@@ -29,38 +37,19 @@ interface Props {
   parent?: { texte: string; url: string };
 }
 
-const { surtitre, titre, image, alt = '', legende, parent } = Astro.props;
+const { surtitre, titre, fil = surtitre, preuves = false, image, alt = '', legende, parent } = Astro.props;
 const photo = image && typeof image === 'object' && 'fichier' in image ? image : undefined;
 // Largeur affichée : la colonne de droite sur ordinateur, presque tout l'écran sur téléphone.
 const tailles = '(min-width: 48rem) 28rem, 90vw';
 
-// Le même fil d'Ariane, lisible par Google (il peut l'afficher sous le titre dans ses résultats).
-const niveaux = [
-  { name: 'Accueil', item: new URL('/', Astro.site).href },
-  ...(parent ? [{ name: parent.texte, item: new URL(parent.url, Astro.site).href }] : []),
-  { name: surtitre },
-];
-const filAriane = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: niveaux.map((niveau, index) => ({ '@type': 'ListItem', position: index + 1, ...niveau })),
-};
+const cheminImage =
+  typeof image === 'string' ? image : photo ? `${photo.dossier}/${photo.fichier}.webp` : (image as ImageMetadata)?.src;
 ---
-
-<script type="application/ld+json" set:html={JSON.stringify(filAriane)} />
 
 <section class="intro-page" aria-labelledby="intro-titre">
   <div class:list={['conteneur', { 'intro-page__grille': image }]}>
     <div>
-      <nav class="fil" aria-label="Fil d'Ariane">
-        <a href="/">Accueil</a> <span aria-hidden="true">›</span>
-        {parent && (
-          <>
-            <a href={parent.url}>{parent.texte}</a> <span aria-hidden="true">›</span>
-          </>
-        )}
-        <span aria-current="page">{surtitre}</span>
-      </nav>
+      <FilAriane {fil} {parent} {titre} image={cheminImage ? { chemin: cheminImage, alt } : undefined} />
       <span class="surtitre">{surtitre}</span>
       <h1 id="intro-titre">{titre}</h1>
       <div class="intro-page__texte"><slot /></div>
@@ -68,6 +57,7 @@ const filAriane = {
         <BoutonContact action="appel" variante="principal" />
         <BoutonContact action="whatsapp" />
       </div>
+      {preuves && <Preuves />}
     </div>
     {
       typeof image === 'string' && (
@@ -88,11 +78,7 @@ const filAriane = {
           <img
             class="intro-page__image"
             src={`${photo.dossier}/${photo.fichier}${photo.uneTaille ? '' : '-960'}.webp`}
-            srcset={
-              photo.uneTaille
-                ? undefined
-                : `${photo.dossier}/${photo.fichier}-960.webp 960w, ${photo.dossier}/${photo.fichier}.webp 1920w`
-            }
+            srcset={photo.uneTaille ? undefined : srcsetPhoto(photo.dossier, photo)}
             sizes={tailles}
             alt={alt}
             width={photo.largeur}
@@ -131,12 +117,6 @@ const filAriane = {
     display: grid;
     align-items: center;
     gap: 2.5rem;
-  }
-
-  .fil {
-    margin-bottom: 1.5rem;
-    color: var(--gris-pierre);
-    font-size: 0.875rem;
   }
 
   h1 {

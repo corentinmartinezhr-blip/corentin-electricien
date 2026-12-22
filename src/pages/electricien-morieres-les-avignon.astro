@@ -12,7 +12,7 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { decompteTemps, offreDepannage, tauxHoraire } from '../data/tarifs';
+import { decompteTemps, offreDepannage, tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.morieres;
@@ -41,22 +41,22 @@ const reperes = [
 
 const questions = [
   {
-    question: 'Chauffe-eau en panne : électricien ou plombier ?',
+    question: 'Chauffe-eau en panne : électricien ou plombier ?',
     reponse:
-      "S'il y a une fuite, appelez un plombier. S'il n'y a pas de fuite et que l'eau reste froide, la panne est souvent électrique : je peux chercher. Si la réparation touche à l'eau, je vous le dis et vous saurez qui appeler.",
+      "S'il y a une fuite, appelez un plombier. S'il n'y a pas de fuite et que l'eau reste froide, la panne est souvent électrique : je peux chercher. Si la réparation touche à l'eau, je vous le dis et vous saurez qui appeler.",
   },
   {
-    question: 'Que regarder avant de vous appeler ?',
+    question: 'Que regarder avant de vous appeler ?',
     reponse:
       "Regardez votre tableau électrique, sans rien démonter. Si le bouton du chauffe-eau ou du chauffage est baissé, remontez-le une seule fois. S'il redescend, laissez-le baissé et appelez-moi.",
   },
   {
-    question: 'Pourquoi mon eau est-elle tiède ?',
+    question: 'Pourquoi mon eau est-elle tiède ?',
     reponse:
-      'Il y a plusieurs raisons : un réglage trop bas, du calcaire, ou un chauffe-eau qui ne chauffe pas assez longtemps la nuit. Je vérifie le côté électrique et je vous explique ce que je trouve.',
+      'Il y a plusieurs raisons : un réglage trop bas, du calcaire, ou un chauffe-eau qui ne chauffe pas assez longtemps la nuit. Je vérifie le côté électrique et je vous explique ce que je trouve.',
   },
   {
-    question: 'Pouvez-vous remplacer un radiateur électrique ?',
+    question: 'Pouvez-vous remplacer un radiateur électrique ?',
     reponse:
       "Oui. Il faut environ 1 heure quand le nouveau radiateur se branche au même endroit. Je le fournis et je choisis avec vous la bonne puissance pour la pièce.",
   },
@@ -64,23 +64,28 @@ const questions = [
 ---
 
 <Base
-  title={`Électricien ${nom} (${codePostal}) | Dépannage`}
-  description={`Plus d'eau chaude ou de chauffage à ${nom} ? Je cherche la panne électrique, ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h, déplacement et devis gratuits.`}
+  title={`Électricien ${nom} (${codePostal}) | 7j/7, ${tauxHoraire}/h`}
+  description={`Plus d'eau chaude ou de chauffage à ${nom} ? Je cherche la panne, ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h, déplacement gratuit. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
-    surtitre={nom}
+    fil={nom}
+    surtitre={`Dépannage d'urgence, ${entreprise.horairesCourts}`}
     titre={`Électricien à ${nom}`}
     image={photosCorentin.portrait}
-    alt={photosCorentin.portrait.alt}
+    alt={photosCorentin.portrait.alt(`à ${nom}`)}
+    preuves
   >
     <p>
-      La douche est froide ce matin ? Un radiateur ne chauffe plus ? Je cherche la panne électrique et je vous explique
-      tout, simplement. J'arrive {entreprise.delai}.
+      Plus d'eau chaude, un radiateur froid, une panne ? J'arrive à Morières ({codePostal}) {entreprise.delaiCourt},
+      pour {tauxEnPhrase}. Déplacement et devis gratuits.
     </p>
-    <p><strong>{offreDepannage.promesse}</strong></p>
+    <p>
+      La douche est froide ce matin ? Je cherche la panne électrique et je vous explique tout, simplement.
+      <strong>{offreDepannage.promesse}</strong>
+    </p>
   </IntroPage>
   <Reperes
-    titre="Retrouver l'eau chaude et le chauffage"
+    titre="Chauffe-eau ou radiateur en panne : je cherche pourquoi"
     reperes={[...reperes]}
     lien={{ url: '/depannage-electrique-avignon/', texte: 'Voir les autres pannes que je répare' }}
   />
@@ -89,20 +94,20 @@ const questions = [
     titre="Je commence toujours par le tableau électrique"
   >
     <p>
-      Le chauffe-eau et les radiateurs ont chacun leur bouton dans le tableau. C'est le premier endroit où je regarde :
-      le courant part-il bien de là ?
+      Le chauffe-eau et les radiateurs ont chacun leur bouton dans le tableau. C'est le premier endroit où je regarde :
+      le courant part-il bien de là ?
     </p>
     <p>Ensuite, je suis le fil jusqu'à l'appareil. Je mesure à chaque étape, donc je ne change rien au hasard.</p>
   </Recit>
   <Avis
     liste={avisChoisi}
     titre="Un chauffe-eau réparé dans l'heure"
-    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
+    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
   />
   <Tarif titre="Le même prix, même un dimanche d'hiver" brume>
     Une panne de chauffage n'attend pas le lundi, et le prix ne change pas. Je compte le temps passé ({decompteTemps}),
     puis les pièces.
   </Tarif>
-  <Questions questions={questions} />
-  <AppelFinal titre="Plus d'eau chaude ou de chauffage ?" />
+  <Questions titre="Chauffe-eau et radiateurs : vos questions" questions={questions} />
+  <AppelFinal titre="Plus d'eau chaude ou de chauffage ?" />
 </Base>

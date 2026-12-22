@@ -13,32 +13,34 @@ import IntroPage from '../../components/IntroPage.astro';
 import Etape from '../../components/realisations/Etape.astro';
 import Carrousel from '../../components/realisations/Carrousel.astro';
 import AppelFinal from '../../components/AppelFinal.astro';
-import { dossierTableau as dossier, photosTableau as p } from '../../data/photos-remplacement-tableau';
+import { altCouvertureTableau, dossierTableau as dossier, photosTableau as p } from '../../data/photos-remplacement-tableau';
+import { villes } from '../../data/villes';
 
-const ville = 'Villeneuve-lès-Avignon';
+const ville = villes.villeneuve.nom;
 const couverture = p['04-apres-ouvert-cables-ranges'];
 ---
 
 <Base
   title={`Remplacement tableau électrique ${ville}`}
-  description={`À ${ville}, remplacement d'un tableau électrique : terre ajoutée sur tous les circuits, différentiels 30 mA, câble de 10 mm². En photos.`}
+  description={`À ${ville}, remplacement d'un tableau électrique : terre ajoutée sur tous les circuits, différentiels 30 mA, câble de 10 mm². En photos.`}
 >
   <IntroPage
-    surtitre="Tableau électrique"
+    fil="Tableau électrique"
+    surtitre="Chantier en photos"
     titre={`Remplacement d'un tableau électrique à ${ville}`}
     parent={{ texte: 'Réalisations', url: '/realisations/' }}
     image={{ dossier, ...couverture }}
-    alt={couverture.alt}
+    alt={altCouvertureTableau}
   >
     <p>
       Une vieille maison sans prise de terre. J'ai remplacé le tableau électrique de l'étage, ajouté la terre sur tous
-      les circuits et posé des protections différentielles. Résultat : un tableau plus sûr, et prêt pour la suite.
+      les circuits et posé des protections différentielles. Résultat : un tableau plus sûr, et prêt pour la suite.
     </p>
   </IntroPage>
 
   <Etape id="avant" surtitre="Avant" titre="Un danger qu'on ne voit pas">
     <p>
-      Chez ce client, les prises n'avaient que 2 trous : il n'y avait pas de terre. La terre, c'est un fil qui envoie le
+      Chez ce client, les prises n'avaient que 2 trous : il n'y avait pas de terre. La terre, c'est un fil qui envoie le
       courant dans le sol quand un appareil a un défaut. Sans elle, ce courant peut passer par la personne qui touche
       l'appareil.
     </p>
@@ -58,12 +60,12 @@ const couverture = p['04-apres-ouvert-cables-ranges'];
       </li>
       <li>La terre ajoutée sur tous les circuits, et les prises à 2 trous remplacées par des prises Legrand avec terre.</li>
       <li>
-        Tous les disjoncteurs changés, comme le prévoit la norme NF&nbsp;C&nbsp;15-100 : fils de 2,5&nbsp;mm² protégés
+        Tous les disjoncteurs changés, comme le prévoit la norme NF&nbsp;C&nbsp;15-100 : fils de 2,5&nbsp;mm² protégés
         en 20&nbsp;A pour les prises, fils de 1,5&nbsp;mm² protégés en 16&nbsp;A pour l'éclairage, et un petit calibre
         adapté pour la VMC.
       </li>
       <li>
-        Des interrupteurs différentiels 30&nbsp;mA de type&nbsp;A : ils coupent le courant dès qu'ils détectent une fuite,
+        Des interrupteurs différentiels 30&nbsp;mA de type&nbsp;A : ils coupent le courant dès qu'ils détectent une fuite,
         avant qu'elle devienne dangereuse. Le type&nbsp;A réagit aussi aux fuites des appareils électroniques, comme les
         plaques de cuisson ou les lave-linge.
       </li>
@@ -88,7 +90,8 @@ const couverture = p['04-apres-ouvert-cables-ranges'];
   <AppelFinal titre={'Un vieux tableau ou des prises sans terre ?'} devis>
     <p>
       Je vérifie votre installation et je vous dis ce qu'il faut changer. Le devis est gratuit. Voir
-      <a href="/installation-electrique-avignon/">mes travaux d'installation et leurs temps estimés</a>.
+      <a href="/installation-electrique-avignon/">mes travaux d'installation et leurs temps estimés</a>, ou
+      <a href={villes.villeneuve.url}>tout ce que je fais à {ville}</a>.
     </p>
   </AppelFinal>
 </Base>

@@ -4,6 +4,7 @@
 // Conseils de sécurité volontairement prudents : jamais démonter le tableau ni toucher un fil.
 // Prix, horaires, délai et villes viennent des données du site : ils suivent tout changement.
 import ListeQuestions from '../ListeQuestions.astro';
+import NumeroCopiable from '../NumeroCopiable.astro';
 import { communesEnPhrase, entreprise } from '../../data/entreprise';
 import { decompteTemps, offreDepannage, tauxHoraire } from '../../data/tarifs';
 
@@ -18,10 +19,10 @@ const questions = [
   },
   {
     question: 'Intervenez-vous le soir, le dimanche et les jours fériés ?',
-    reponse: `Oui, ${entreprise.horaires}, et toujours au même prix : ${tauxHoraire} TTC de l'heure.`,
+    reponse: `Oui, ${entreprise.horaires}, et toujours au même prix : ${tauxHoraire} TTC de l'heure.`,
   },
   {
-    question: 'Faites-vous du dépannage en électricité 24h/24 ?',
+    question: 'Faites-vous du dépannage en électricité 24h/24 ?',
     reponse: `Non, pas la nuit. Je fais du dépannage en électricité ${entreprise.horaires}. La nuit, s'il y a de la fumée, des étincelles ou une odeur de brûlé, éloignez-vous et appelez les pompiers (18) ou le 112. Sinon, écrivez-moi sur WhatsApp : je vous réponds dès le matin.`,
   },
   {
@@ -46,7 +47,7 @@ const questions = [
   },
   {
     question: 'Dans quelles villes intervenez-vous ?',
-    reponse: `Je viens dans ces villes : ${communesEnPhrase}. À ${entreprise.ville}, je viens aussi intra-muros, à l'intérieur des remparts. Le déplacement est gratuit partout dans ces villes.`,
+    reponse: `Je viens dans ces villes : ${communesEnPhrase}. À ${entreprise.ville}, je viens aussi intra-muros, à l'intérieur des remparts. Le déplacement est gratuit partout dans ces villes.`,
   },
 ];
 ---
@@ -55,7 +56,17 @@ const questions = [
   <div class="conteneur">
     <span class="surtitre">Questions fréquentes</span>
     <h2 id="questions-titre">Vos questions sur le dépannage d'urgence</h2>
-    <ListeQuestions questions={questions} />
+    <ListeQuestions questions={questions}>
+      <!-- La question posée telle quelle à Google et aux IA (essais de Corentin, 22/12/2026) : la réponse aide vraiment à choisir. -->
+      <details slot="debut">
+        <summary><h3>Qui appeler pour une urgence électrique à Avignon ?</h3></summary>
+        <p>
+          Des flammes, de la fumée ou un blessé : les pompiers, au 18 ou au 112. Tout le quartier dans le noir : le
+          dépannage Enedis. Une panne seulement chez vous : moi, Corentin, électricien à {entreprise.ville}, au
+          <NumeroCopiable />, {entreprise.horaires}.
+        </p>
+      </details>
+    </ListeQuestions>
     <!-- Lien vers la page Installation depuis le texte : aide Google à la juger utile (elle est aussi dans le menu). -->
     <p class="autres-travaux">
       Je fais aussi de petits travaux d'installation : prises, luminaires, radiateurs.

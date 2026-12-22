@@ -12,7 +12,7 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { decompteTemps, tauxHoraire } from '../data/tarifs';
+import { decompteTemps, tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.entraigues;
@@ -23,64 +23,68 @@ const reperes = [
     icone: 'ampoule',
     titre: 'La lumière revient',
     texte:
-      "Hall, escalier, couloir, parking : je cherche pourquoi c'est éteint. Une ampoule, un fil, un détecteur ou la minuterie, le bouton qui éteint tout seul.",
+      "Hall, escalier, couloir, parking : je cherche pourquoi c'est éteint. Une ampoule, un fil, un détecteur ou la minuterie, le bouton qui éteint tout seul.",
   },
   {
     icone: 'devis',
     titre: 'Un compte rendu écrit',
     texte:
-      "Après mon passage, vous recevez un texte clair : ce que j'ai trouvé, ce que j'ai fait et ce qu'il faut surveiller. Vous pouvez le transmettre aux habitants.",
+      "Après mon passage, vous recevez un texte clair : ce que j'ai trouvé, ce que j'ai fait et ce qu'il faut surveiller. Vous pouvez le transmettre aux habitants.",
   },
   {
     icone: 'outils',
     titre: 'Des conseils pour la suite',
     texte:
-      'Je regarde aussi ce qui est autour : lampes abîmées, rouille, éclairage qui consomme trop. Je vous le signale, et vous décidez.',
+      'Je regarde aussi ce qui est autour : lampes abîmées, rouille, éclairage qui consomme trop. Je vous le signale, et vous décidez.',
   },
 ] as const;
 
 const questions = [
   {
-    question: 'La lumière du hall est en panne : qui doit appeler ?',
+    question: 'La lumière du hall est en panne : qui doit appeler ?',
     reponse:
       "Le plus souvent, c'est le syndic qui commande les travaux des parties communes. Si vous êtes habitant, prévenez-le et donnez-lui mon numéro. Je peux lui envoyer un devis.",
   },
   {
-    question: 'Travaillez-vous avec les syndics et les agences ?',
+    question: 'Travaillez-vous avec les syndics et les agences ?',
     reponse:
-      'Oui. Je peux passer voir la panne, envoyer un devis, puis une facture et un compte rendu. Une seule personne vous répond du début à la fin : moi.',
+      'Oui. Je peux passer voir la panne, envoyer un devis, puis une facture et un compte rendu. Une seule personne vous répond du début à la fin : moi.',
   },
   {
-    question: "Peut-on passer l'immeuble en lampes LED ?",
+    question: "Peut-on passer l'immeuble en lampes LED ?",
     reponse:
       'Oui, et on peut le faire en une ou plusieurs fois. Je compte les lampes, je regarde si elles peuvent être gardées, et je vous fais un devis gratuit.',
   },
   {
-    question: 'Venez-vous aussi chez les particuliers ?',
+    question: 'Venez-vous aussi chez les particuliers ?',
     reponse: 'Oui, pour une panne comme pour des travaux, en maison ou en appartement. Le déplacement est gratuit.',
   },
 ];
 ---
 
 <Base
-  title={`Électricien ${nom} (${codePostal})`}
-  description={`Hall dans le noir, minuterie ou panne chez vous à ${nom} : ${entreprise.horairesCourts}, ${tauxHoraire} TTC/h. Compte rendu écrit, déplacement gratuit.`}
+  title={`Électricien ${nom} (${codePostal}) | 7j/7, ${tauxHoraire}/h`}
+  description={`Hall dans le noir, minuterie ou panne chez vous à ${nom} : ${entreprise.horairesCourts}, ${tauxHoraire} TTC/h, déplacement gratuit. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
-    surtitre={nom}
+    fil={nom}
+    surtitre={`Dépannage d'urgence, ${entreprise.horairesCourts}`}
     titre={`Électricien à ${nom}`}
     image={photosCorentin.montage}
-    alt={photosCorentin.montage.alt}
+    alt={photosCorentin.montage.alt(`à ${nom}`)}
     legende="À gauche, je charge mes outils. À droite, un autre chantier."
+    preuves
   >
     <p>
-      Un hall dans le noir, une minuterie qui ne marche plus, des habitants qui se plaignent ? Je remets la lumière dans les
-      parties communes, et je dépanne aussi chez vous.
+      Je remets la lumière dans les halls et les escaliers d'immeubles, et je répare les pannes chez vous, à Entraigues
+      ({codePostal}). {tauxEnPhrase}, déplacement et devis gratuits.
     </p>
-    <p><strong>Syndic, propriétaire ou locataire : je réponds {entreprise.horaires}.</strong></p>
+    <p>
+      J'arrive {entreprise.delai}. <strong>Syndic, propriétaire ou locataire : c'est moi qui vous réponds.</strong>
+    </p>
   </IntroPage>
   <Reperes
-    titre="Pour les immeubles et les résidences"
+    titre="Je dépanne les immeubles et les résidences"
     reperes={[...reperes]}
     lien={{ url: '/contact/', texte: 'Demander un devis pour un immeuble' }}
   />
@@ -97,11 +101,11 @@ const questions = [
   <Avis
     liste={avisChoisi}
     titre="L'avis d'un professionnel de la location"
-    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas où était le logement."
+    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas où était le logement."
   />
   <Tarif titre="Un prix facile à présenter aux copropriétaires" brume>
     Un seul prix de l'heure, {decompteTemps}. Les pièces sont en plus, et le déplacement jusqu'à {nom} est gratuit.
   </Tarif>
-  <Questions questions={questions} />
-  <AppelFinal titre="Une panne dans l'immeuble ou chez vous ?" devis />
+  <Questions titre="Immeubles et résidences : vos questions" questions={questions} />
+  <AppelFinal titre="Une panne dans l'immeuble ou chez vous ?" devis />
 </Base>

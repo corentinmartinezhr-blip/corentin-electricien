@@ -19,37 +19,39 @@ const travaux = ['Plans', 'Électricité', 'Plomberie', 'Ouverture sur le salon'
 ---
 
 <Base
-  title={`Rénovation de cuisine à ${entreprise.ville} : le chantier | Corentin`}
-  description={`Rénovation d'une cuisine à ${entreprise.ville}, étape par étape et en photos : électricité, plomberie, ouverture sur le salon, pose IKEA, plan de travail et faïence.`}
+  title={`Électricité d'une cuisine rénovée à ${entreprise.ville} | Corentin`}
+  description={`Prises encastrées, éclairage LED, une ligne pour le four et une pour la plaque : l'électricité d'une cuisine refaite à ${entreprise.ville}, étape par étape, en photos.`}
 >
   <IntroPage
-    surtitre="Rénovation de cuisine"
+    fil="Rénovation de cuisine"
+    surtitre="Chantier en photos"
     titre={`Rénovation complète d'une cuisine à ${entreprise.ville}`}
     parent={{ texte: 'Réalisations', url: '/realisations/' }}
     image={{ dossier: '/realisations/renovation-cuisine', ...p['terminee-17-vue-plan-de-travail-vers-salon'] }}
     alt={p['terminee-17-vue-plan-de-travail-vers-salon'].alt}
   >
     <p>
-      De l'ancienne cuisine aux derniers carreaux de faïence, j'ai tout fait : les plans, l'électricité, la
-      plomberie, la pose des meubles, la faïence et la peinture. Voici le chantier, étape par étape.
+      J'ai refait l'électricité de cette cuisine : les prises, les lampes, une ligne pour le four et une pour la plaque.
+      Et j'ai fait tout le reste aussi : les plans, la plomberie, les meubles, la faïence et la peinture. Voici le
+      chantier, étape par étape.
     </p>
   </IntroPage>
 
   <Etape id="projet" surtitre="Le projet" titre="Une cuisine plus pratique, ouverte sur le salon">
     <p>
-      Avant, la cuisine n'avait qu'un seul plan de travail, le long d'un mur, et deux portes. Le but : ajouter un
+      Avant, la cuisine n'avait qu'un seul plan de travail, le long d'un mur, et deux portes. Le but : ajouter un
       deuxième plan de travail en L, ouvrir la cuisine sur le salon et encastrer la plupart des appareils.
     </p>
     <p>J'ai dessiné les plans avec l'outil de conception d'IKEA, avant de commander quoi que ce soit.</p>
     <ul class="liste-nue etiquettes" role="list" aria-label="Travaux réalisés">
       {travaux.map((travail) => <li>{travail}</li>)}
     </ul>
-    <PhotoChantier slot="photos" photo={p['avant-01-ancienne-cuisine']} legende="Avant : un seul plan de travail, le long d'un mur." />
+    <PhotoChantier slot="photos" photo={p['avant-01-ancienne-cuisine']} legende="Avant : un seul plan de travail, le long d'un mur." />
   </Etape>
 
   <Etape id="ouverture" surtitre="Étape 1" titre="Ouvrir la cuisine sur le salon" brume>
     <p>
-      J'ai cassé la cloison côté salon pour créer deux arches : la lumière traverse et la cuisine profite de la pièce
+      J'ai cassé la cloison côté salon pour créer deux arches : la lumière traverse et la cuisine profite de la pièce
       à vivre. L'autre porte, je l'ai refermée avec des blocs de béton cellulaire, puis recouverte de plaque de
       plâtre. La place gagnée a permis d'installer le plan de travail en L.
     </p>
@@ -58,7 +60,7 @@ const travaux = ['Plans', 'Électricité', 'Plomberie', 'Ouverture sur le salon'
 
   <Etape id="depose" surtitre="Étape 2" titre="Enlever l'ancienne cuisine">
     <p>
-      Crédence, évier, four, plaque de cuisson, plan de travail, puis les meubles : tout part. À la fin, le mur est
+      Crédence, évier, four, plaque de cuisson, plan de travail, puis les meubles : tout part. À la fin, le mur est
       nu et on voit les anciens tuyaux et les câbles.
     </p>
     <Carrousel
@@ -80,7 +82,7 @@ const travaux = ['Plans', 'Électricité', 'Plomberie', 'Ouverture sur le salon'
   <Etape id="faience" surtitre="Étape 5" titre="La faïence" brume>
     <p>
       Au-dessus des plans de travail, j'ai posé des petits carreaux beiges (de chez Castorama) en diagonale. Avant
-      de coller, je griffe le mur : je fais des rayures sur toute la surface. Comme ça, la colle accroche mieux et
+      de coller, je griffe le mur : je fais des rayures sur toute la surface. Comme ça, la colle accroche mieux et
       les carreaux tiennent bien.
     </p>
     <Carrousel
@@ -99,7 +101,7 @@ const travaux = ['Plans', 'Électricité', 'Plomberie', 'Ouverture sur le salon'
 
   <Etape id="resultat" surtitre="Le résultat" titre="On cuisine face au salon">
     <p>
-      Le plan de travail en L change tout : on coupe et on prépare en regardant vers le salon. Si vous recevez du
+      Le plan de travail en L change tout : on coupe et on prépare en regardant vers le salon. Si vous recevez du
       monde, vos invités s'installent au salon et vous continuez à cuisiner sans être mis à l'écart.
     </p>
     <Fragment slot="photos">
@@ -141,7 +143,7 @@ const travaux = ['Plans', 'Électricité', 'Plomberie', 'Ouverture sur le salon'
 
   <Etape id="au-fait" surtitre="Et au fait…" titre="Cette cuisine, je la connais bien">
     <p>
-      C'est la mienne. Je l'ai refaite de A à Z et je m'en sers tous les jours : je sais ce qui marche, et ce que
+      C'est la mienne. Je l'ai refaite de A à Z et je m'en sers tous les jours : je sais ce qui marche, et ce que
       je changerais. Il me reste d'ailleurs quelques finitions, comme le sol. J'ai pris beaucoup de plaisir sur ce
       chantier.
     </p>
@@ -151,7 +153,7 @@ const travaux = ['Plans', 'Électricité', 'Plomberie', 'Ouverture sur le salon'
   <AppelFinal titre={'Un projet pour votre cuisine\u00a0?'} devis>
     <p>
       Ajouter des prises, créer une ligne pour un four ou une plaque de cuisson, refaire l'électricité de votre
-      cuisine : parlons-en. Le devis est gratuit.
+      cuisine : parlons-en. Le devis est gratuit.
     </p>
   </AppelFinal>
 </Base>

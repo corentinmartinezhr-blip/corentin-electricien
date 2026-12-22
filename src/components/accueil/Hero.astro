@@ -1,30 +1,35 @@
 ---
 import BoutonContact from '../BoutonContact.astro';
+import Preuves from '../Preuves.astro';
 import { entreprise } from '../../data/entreprise';
+import { photosCorentin } from '../../data/photos-corentin';
+import { tauxEnPhrase } from '../../data/tarifs';
 ---
 
 <section class="hero" aria-labelledby="hero-titre">
   <div class="conteneur hero__grille">
     <div>
       <!-- H1 = la recherche visée (« électricien d'urgence Avignon »), décision de Corentin du 31/10/2026. -->
-      <span class="surtitre">Dépannage électrique</span>
+      <span class="surtitre">Dépannage électrique {entreprise.horairesCourts}</span>
       <h1 id="hero-titre">Électricien d'urgence à {entreprise.ville}</h1>
       <p class="hero__slogan">Un problème électrique&nbsp;? Je suis là pour vous aider.</p>
       <p class="hero__accroche">
-        Plus de courant, un disjoncteur qui saute, une prise ou une lumière qui ne marche plus ? J'arrive
-        {entreprise.deplacement}, {entreprise.delai}. {entreprise.horaires}.
+        Je vous dépanne {entreprise.horaires}, pour
+        <a href="/depannage-electrique-avignon/#tarifs">{tauxEnPhrase}</a>, pièces en plus. Le déplacement est gratuit.
+        J'arrive {entreprise.deplacement}, {entreprise.delai}.
       </p>
       <div class="hero__actions">
         <BoutonContact action="appel" variante="principal" class="action--appel" />
         <BoutonContact action="devis" class="action--devis" />
         <BoutonContact action="whatsapp" class="action--whatsapp" />
       </div>
+      <Preuves />
     </div>
     <!-- WebP retouché et compressé par Corentin, servi tel quel (pas de recompression). 1086 × 1448. -->
     <img
       class="hero__photo"
       src="/portrait/corentin.webp"
-      alt={`Corentin, électricien d'urgence à ${entreprise.ville}`}
+      alt={photosCorentin.portrait.alt(`d'urgence à ${entreprise.ville}`)}
       width="1086"
       height="1448"
       fetchpriority="high"

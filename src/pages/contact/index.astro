@@ -3,6 +3,7 @@
 // Mobile : les boutons Appeler et WhatsApp sont en haut de page ; le formulaire reste juste en dessous.
 import Base from '../../layouts/Base.astro';
 import IntroPage from '../../components/IntroPage.astro';
+import NumeroCopiable from '../../components/NumeroCopiable.astro';
 import Formulaire from '../../components/contact/Formulaire.astro';
 import Coordonnees from '../../components/contact/Coordonnees.astro';
 import { entreprise } from '../../data/entreprise';
@@ -10,12 +11,12 @@ import { entreprise } from '../../data/entreprise';
 
 <Base
   title="Contact – Électricien d'urgence à Avignon | Corentin"
-  description={`Contactez Corentin, électricien d'urgence à Avignon : téléphone ou WhatsApp au ${entreprise.telephoneAffiche}, ${entreprise.horairesCourts}, ou formulaire avec photos.`}
+  description={`Contactez Corentin, électricien d'urgence à Avignon : téléphone ou WhatsApp au ${entreprise.telephoneAffiche}, ${entreprise.horairesCourts}, ou formulaire avec photos.`}
 >
-  <IntroPage surtitre="Contact" titre={`Une panne à ${entreprise.ville} ? Parlons-en`}>
+  <IntroPage fil="Contact" surtitre={entreprise.horaires} titre={`Une panne à ${entreprise.ville} ? Parlons-en`}>
     <p>
-      Appelez-moi, écrivez-moi sur WhatsApp ou remplissez le formulaire : je vous réponds moi-même,
-      {entreprise.horaires}. Le déplacement et le devis sont gratuits.
+      Appelez-moi au <NumeroCopiable />, écrivez-moi sur WhatsApp ou remplissez le formulaire : je vous réponds moi-même.
+      Le déplacement et le devis sont gratuits.
     </p>
   </IntroPage>
   <section class="section" aria-labelledby="formulaire-titre">

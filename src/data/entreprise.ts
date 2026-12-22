@@ -13,6 +13,8 @@ export const entreprise = {
   ville: 'Avignon',
   // Lien de partage de la fiche Google (fourni par Corentin le 13/11/2026) : relie le site à la fiche aux yeux de Google.
   ficheGoogle: 'https://share.google/yJXrbOiprBtoroMDe',
+  // Fiche PagesJaunes, citée par ChatGPT et par Gemini (réponses envoyées par Corentin le 22/12/2026).
+  fichePagesJaunes: 'https://www.pagesjaunes.fr/pros/65627375',
   telephoneAffiche: '06 83 78 69 11',
   telephoneInternational: '+33683786911',
   telephoneLien: 'tel:+33683786911',
@@ -31,6 +33,7 @@ export const entreprise = {
   horairesCourts: '7j/7 de 7h à 22h', // descriptions pour Google (texte court)
   horairesDonnees: { ouverture: '07:00', fermeture: '22:00' }, // tous les jours (données structurées)
   delai: 'en moins de 24 h, le plus souvent le jour même',
+  delaiCourt: 'en moins de 24 h', // descriptions pour Google (texte court)
   delaiRapide: "Si je suis libre, j'arrive en moins d'une heure.",
   deplacement: 'à vélo électrique',
 };

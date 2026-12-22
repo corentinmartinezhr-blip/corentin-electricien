@@ -21,6 +21,8 @@ export interface Avis {
 
 // Note moyenne et nombre total d'avis affichés sur la fiche Google (à recopier à chaque ajout).
 export const bilan = { note: 5, nombre: 9 }; // 10/12/2026, chiffres donnés par Corentin
+/** « 5/5 sur 9 avis Google » : la même phrase partout. */
+export const bilanEnPhrase = `${bilan.note.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}/5 sur ${bilan.nombre} avis Google`;
 
 export const avis: Avis[] = [
   {

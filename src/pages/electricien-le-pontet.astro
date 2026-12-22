@@ -13,7 +13,7 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { decompteTemps, offreDepannage, tauxHoraire } from '../data/tarifs';
+import { decompteTemps, offreDepannage, tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.lePontet;
@@ -30,60 +30,65 @@ const reperes = [
     icone: 'bouclier',
     titre: 'Plusieurs pièces sont coupées',
     texte:
-      "C'est sans doute un bouton plus large, avec une touche « Test ». Il protège les personnes : il coupe quand du courant s'échappe quelque part.",
+      "C'est sans doute un bouton plus large, avec une touche « Test ». Il protège les personnes : il coupe quand du courant s'échappe quelque part.",
   },
   {
     icone: 'outils',
     titre: "Aucun bouton n'est baissé",
     texte:
-      "La panne est plus loin : un fil desserré, une prise ou un interrupteur abîmé. Ne démontez rien, c'est à moi de chercher.",
+      "La panne est plus loin : un fil desserré, une prise ou un interrupteur abîmé. Ne démontez rien, c'est à moi de chercher.",
   },
 ] as const;
 
 const questions = [
   {
-    question: 'La panne vient-elle de chez moi ou de la rue ?',
+    question: 'La panne vient-elle de chez moi ou de la rue ?',
     reponse:
       'Si une partie de votre logement marche encore, la panne vient presque toujours de chez vous. Si tout est éteint chez vous et chez vos voisins, elle vient plutôt de la rue.',
   },
   {
-    question: 'Que préparer avant votre venue ?',
+    question: 'Que préparer avant votre venue ?',
     reponse:
       "Dites-moi ce qui marche encore et ce qui ne marche plus. Une photo du tableau électrique sur WhatsApp m'aide beaucoup. Et dégagez l'accès au tableau, si vous pouvez.",
   },
   {
-    question: 'Puis-je utiliser le reste du logement en attendant ?',
+    question: 'Puis-je utiliser le reste du logement en attendant ?',
     reponse:
       "Oui, si tout y est normal. S'il y a une odeur de brûlé, un bruit ou une prise chaude, coupez le bouton général et ne le remontez pas.",
   },
   {
-    question: 'Je suis locataire : qui paie la réparation ?',
+    question: 'Je suis locataire : qui paie la réparation ?',
     reponse:
-      "Ça dépend de la panne. Les petites réparations sont souvent pour le locataire, et les gros problèmes d'installation pour le propriétaire. Prévenez votre propriétaire avant : je peux lui envoyer le devis.",
+      "Ça dépend de la panne. Les petites réparations sont souvent pour le locataire, et les gros problèmes d'installation pour le propriétaire. Prévenez votre propriétaire avant : je peux lui envoyer le devis.",
   },
 ];
 ---
 
 <Base
-  title={`Électricien Le Pontet (${codePostal}) | Panne, ${tauxHoraire}/h`}
-  description={`Une partie du logement sans courant au Pontet ? J'arrive en moins de 24 h, ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h à toute heure, déplacement gratuit.`}
+  title={`Électricien Le Pontet (${codePostal}) | Dépannage 7j/7, ${tauxHoraire}/h`}
+  description={`Une partie du logement sans courant au Pontet ? J'arrive ${entreprise.delaiCourt}, ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h, déplacement gratuit. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
-    surtitre={nom}
+    fil={nom}
+    surtitre={`Dépannage d'urgence, ${entreprise.horairesCourts}`}
     titre="Électricien au Pontet"
     image={photosCorentin.portrait}
-    alt={photosCorentin.portrait.alt}
+    alt={photosCorentin.portrait.alt('au Pontet')}
+    preuves
   >
     <p>
-      La cuisine marche, mais le salon est dans le noir ? C'est une panne courante. Je trouve d'où elle vient et je remets
-      le courant. J'arrive {entreprise.delai}.
+      Une pièce sans courant, un disjoncteur qui saute ? J'arrive au Pontet ({codePostal}) {entreprise.delaiCourt}, pour
+      {tauxEnPhrase}. Déplacement et devis gratuits.
     </p>
-    <p><strong>{offreDepannage.promesse}</strong></p>
+    <p>
+      La cuisine marche, mais le salon est dans le noir ? C'est une panne courante. Je trouve d'où elle vient et je remets
+      le courant. <strong>{offreDepannage.promesse}</strong>
+    </p>
   </IntroPage>
   <Reperes
-    titre="Votre tableau vous dit déjà beaucoup"
+    titre="Une partie du logement sans courant : regardez le tableau"
     reperes={[...reperes]}
-    lien={{ url: '/depannage-electrique-avignon/#questions', texte: 'Un disjoncteur saute sans arrêt ? Mes conseils' }}
+    lien={{ url: '/depannage-electrique-avignon/#questions', texte: 'Un disjoncteur saute sans arrêt ? Mes conseils' }}
   >
     <SchemaTableau />
   </Reperes>
@@ -92,7 +97,7 @@ const questions = [
     titre="Vous m'appelez, c'est moi qui viens"
   >
     <p>
-      Je travaille seul : la personne au téléphone est celle qui sonne chez vous.
+      Je travaille seul : la personne au téléphone est celle qui sonne chez vous.
     </p>
     <p>
       Sur place, j'écoute d'abord ce qui s'est passé. Puis je teste pièce par pièce, et je vous montre ce que je trouve.
@@ -101,12 +106,12 @@ const questions = [
   <Avis
     liste={avisChoisi}
     titre="Des disjoncteurs qui sautaient sans arrêt"
-    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
+    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
   />
-  <Tarif titre="Le prix d'une panne" brume>
+  <Tarif titre="Le prix d'un dépannage au Pontet" brume>
     Chercher la panne fait partie du travail, donc je compte ce temps ({decompteTemps}). Mais si je ne trouve pas, vous ne
     payez rien.
   </Tarif>
-  <Questions questions={questions} />
-  <AppelFinal titre="Une pièce sans courant au Pontet ?" />
+  <Questions titre="Panne de courant : vos questions" questions={questions} />
+  <AppelFinal titre="Une pièce sans courant au Pontet ?" />
 </Base>

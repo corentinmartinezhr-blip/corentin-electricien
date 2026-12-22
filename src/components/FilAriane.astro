@@ -1,0 +1,73 @@
+---
+// Fil d'Ariane visible (Accueil › Réalisations › …), et la carte d'identité de la page pour Google :
+// le même fil, et l'image principale qu'il peut montrer à côté du résultat (primaryImageOfPage).
+interface Props {
+  /** Nom de la page, en dernier dans le fil. */
+  fil: string;
+  /** Page parente (ex. Réalisations pour la page d'un chantier). */
+  parent?: { texte: string; url: string };
+  titre: string;
+  image?: { chemin: string; alt: string };
+}
+
+const { fil, parent, titre, image } = Astro.props;
+
+const adresse = (chemin: string) => new URL(chemin, Astro.site).href;
+const page = adresse(Astro.url.pathname);
+const niveaux = [
+  { name: 'Accueil', item: adresse('/') },
+  ...(parent ? [{ name: parent.texte, item: adresse(parent.url) }] : []),
+  { name: fil },
+];
+const donneesStructurees = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${page}#page`,
+      url: page,
+      name: titre,
+      inLanguage: 'fr',
+      about: { '@id': adresse('/#entreprise') },
+      breadcrumb: { '@id': `${page}#fil` },
+      ...(image && {
+        primaryImageOfPage: { '@type': 'ImageObject', url: adresse(image.chemin), caption: image.alt },
+      }),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${page}#fil`,
+      itemListElement: niveaux.map((niveau, index) => ({ '@type': 'ListItem', position: index + 1, ...niveau })),
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(donneesStructurees)} />
+
+<nav class="fil" aria-label="Fil d'Ariane">
+  <ol class="liste-nue" role="list">
+    <li><a href="/">Accueil</a></li>
+    {parent && <li><a href={parent.url}>{parent.texte}</a></li>}
+    <li aria-current="page">{fil}</li>
+  </ol>
+</nav>
+
+<style>
+  .fil {
+    margin-bottom: 1.5rem;
+    color: var(--gris-pierre);
+    font-size: 0.875rem;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  li + li::before {
+    content: '›';
+    margin-right: 0.35rem;
+  }
+</style>

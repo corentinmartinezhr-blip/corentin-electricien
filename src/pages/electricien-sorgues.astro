@@ -12,7 +12,7 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { decompteTemps, tauxHoraire } from '../data/tarifs';
+import { decompteTemps, tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.sorgues;
@@ -41,46 +41,51 @@ const reperes = [
 
 const questions = [
   {
-    question: 'Mon four a-t-il besoin de sa propre ligne ?',
+    question: 'Mon four a-t-il besoin de sa propre ligne ?',
     reponse:
       "Oui, un four encastré doit avoir sa ligne à lui. Si votre four est branché sur une multiprise ou partage sa prise, faites vérifier l'installation.",
   },
   {
-    question: 'Une plaque se branche-t-elle comme un four ?',
+    question: 'Une plaque se branche-t-elle comme un four ?',
     reponse:
       "Non. Une plaque de cuisson demande encore plus de courant qu'un four, donc un fil plus gros et une sortie prévue pour elle. Les deux ne vont pas sur la même ligne.",
   },
   {
-    question: 'Mon four fait tout sauter : est-ce la ligne ou le four ?',
+    question: 'Mon four fait tout sauter : est-ce la ligne ou le four ?',
     reponse:
-      "Les deux sont possibles. Laissez le four débranché et remontez le bouton du tableau. Si tout tient, le four est sans doute en cause. Si ça saute encore, c'est l'installation : appelez-moi.",
+      "Les deux sont possibles. Laissez le four débranché et remontez le bouton du tableau. Si tout tient, le four est sans doute en cause. Si ça saute encore, c'est l'installation : appelez-moi.",
   },
   {
-    question: "Pouvez-vous venir avant l'arrivée de ma nouvelle cuisine ?",
+    question: "Pouvez-vous venir avant l'arrivée de ma nouvelle cuisine ?",
     reponse:
-      "Oui, et c'est le meilleur moment. Avant la pose des meubles, les fils passent plus facilement. Envoyez-moi le plan de la cuisine : on place les prises ensemble.",
+      "Oui, et c'est le meilleur moment. Avant la pose des meubles, les fils passent plus facilement. Envoyez-moi le plan de la cuisine : on place les prises ensemble.",
   },
 ];
 ---
 
 <Base
-  title={`Électricien ${nom} (${codePostal}) | Four, plaque, panne`}
-  description={`Four ou plaque à brancher, panne à réparer à ${nom} ? Je viens ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h à toute heure, déplacement et devis gratuits.`}
+  title={`Électricien ${nom} (${codePostal}) | Dépannage 7j/7, ${tauxHoraire}/h`}
+  description={`Panne à réparer, four ou plaque à brancher à ${nom} ? Je viens ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h, déplacement et devis gratuits. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
-    surtitre={nom}
+    fil={nom}
+    surtitre={`Dépannage d'urgence, ${entreprise.horairesCourts}`}
     titre={`Électricien à ${nom}`}
     image={photosCorentin.velo}
-    alt={photosCorentin.velo.alt}
+    alt={photosCorentin.velo.alt(`à ${nom}`)}
+    preuves
   >
     <p>
-      Un nouveau four à brancher ? Une plaque qui fait tout sauter ? Je prépare la bonne ligne électrique pour vos gros
-      appareils, et je répare les pannes.
+      Je répare vos pannes et je branche votre four ou votre plaque à {nom} ({codePostal}), pour {tauxEnPhrase}, même
+      le dimanche. Déplacement et devis gratuits.
     </p>
-    <p><strong>{entreprise.horaires}, avec un déplacement et un devis gratuits.</strong></p>
+    <p>
+      Un nouveau four ? Une plaque qui fait tout sauter ? Je prépare la bonne ligne électrique pour vos gros appareils.
+      En cas de panne, j'arrive {entreprise.delai}.
+    </p>
   </IntroPage>
   <Reperes
-    titre="Un gros appareil a besoin d'une bonne ligne"
+    titre="Un four ou une plaque a besoin de sa propre ligne"
     reperes={[...reperes]}
     lien={{ url: '/installation-electrique-avignon/', texte: 'Voir les autres travaux que je fais' }}
   />
@@ -89,11 +94,11 @@ const questions = [
     titre="Une ligne prolongée pour un four encastré"
   >
     <p>
-      À {nom}, un client voulait brancher un four encastré. Le fil n'arrivait pas au bon endroit : je l'ai prolongé
+      À {nom}, un client voulait brancher un four encastré. Le fil n'arrivait pas au bon endroit : je l'ai prolongé
       jusqu'au four.
     </p>
     <p>
-      J'ai aussi changé le disjoncteur. C'est le bouton du tableau qui coupe le courant en cas de danger : il doit aller
+      J'ai aussi changé le disjoncteur. C'est le bouton du tableau qui coupe le courant en cas de danger : il doit aller
       avec l'appareil et avec le fil.
     </p>
   </Recit>
@@ -102,10 +107,10 @@ const questions = [
     titre="Ce que dit Elsa"
     selection="Un avis choisi parmi mes avis 5 étoiles, recopié sans retouche. Google ne dit pas dans quelle ville habite la personne."
   />
-  <Tarif titre="Ce que vous payez" brume>
-    Vous choisissez votre four ou votre plaque. Je fournis le reste : le fil, la prise, le disjoncteur. Vous payez mon
+  <Tarif titre="Le prix pour brancher un four ou une plaque" brume>
+    Vous choisissez votre four ou votre plaque. Je fournis le reste : le fil, la prise, le disjoncteur. Vous payez mon
     temps de travail ({decompteTemps}) et ce matériel. Pour une nouvelle ligne, vous avez le devis avant de dire oui.
   </Tarif>
-  <Questions questions={questions} />
-  <AppelFinal titre={`Un appareil à brancher à ${nom} ?`} devis />
+  <Questions titre="Four et plaque : vos questions" questions={questions} />
+  <AppelFinal titre={`Un appareil à brancher à ${nom} ?`} devis />
 </Base>

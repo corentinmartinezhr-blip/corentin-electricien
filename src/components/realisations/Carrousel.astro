@@ -3,6 +3,8 @@
 // avec la barre de défilement ou les flèches du clavier (ordinateur). Chaque photo s'arrête bien en place.
 // Toutes les photos ont la même hauteur ; leur largeur suit leur format (paysage ou portrait).
 // Deux tailles par photo : 960 px (téléphones) et 1920 px (grands écrans), choisies par le navigateur.
+import { srcsetPhoto } from '../../data/photos';
+
 interface Photo {
   fichier: string;
   largeur: number;
@@ -35,7 +37,7 @@ const tailles = (photo: Photo) => {
           <figure>
             <img
               src={`${dossier}/${photo.fichier}-960.webp`}
-              srcset={`${dossier}/${photo.fichier}-960.webp 960w, ${dossier}/${photo.fichier}.webp 1920w`}
+              srcset={srcsetPhoto(dossier, photo)}
               sizes={tailles(photo)}
               alt={photo.alt}
               width={photo.largeur}

@@ -12,7 +12,7 @@ import AppelFinal from '../components/AppelFinal.astro';
 import { avis } from '../data/avis';
 import { entreprise } from '../data/entreprise';
 import { photosCorentin } from '../data/photos-corentin';
-import { decompteTemps, tauxHoraire } from '../data/tarifs';
+import { decompteTemps, tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.vedene;
@@ -35,53 +35,58 @@ const reperes = [
     icone: 'outils',
     titre: 'Un ventilateur de plafond',
     texte:
-      'Il remplace souvent une lampe : le fil est déjà là. Je vérifie que la fixation du plafond peut porter son poids.',
+      'Il remplace souvent une lampe : le fil est déjà là. Je vérifie que la fixation du plafond peut porter son poids.',
   },
 ] as const;
 
 const questions = [
   {
-    question: 'Peut-on ajouter une prise sans casser le mur ?',
+    question: 'Peut-on ajouter une prise sans casser le mur ?',
     reponse:
       'Souvent, oui. Le fil peut passer dans une petite goulotte, un cache en plastique posé le long de la plinthe. Si vous préférez un fil invisible, il faut creuser un peu le mur, puis reboucher.',
   },
   {
-    question: 'Mon plafond peut-il porter un ventilateur ?',
+    question: 'Mon plafond peut-il porter un ventilateur ?',
     reponse:
-      "Je le vérifie avant de commencer. Un ventilateur bouge et pèse plus lourd qu'une lampe : il doit être vissé dans du solide, jamais seulement dans une plaque de plâtre.",
+      "Je le vérifie avant de commencer. Un ventilateur bouge et pèse plus lourd qu'une lampe : il doit être vissé dans du solide, jamais seulement dans une plaque de plâtre.",
   },
   {
-    question: 'Que faut-il pour poser une lampe dehors ?',
+    question: 'Que faut-il pour poser une lampe dehors ?',
     reponse:
       "Une lampe prévue pour l'extérieur et un fil électrique qui arrive jusque-là. Si le fil existe déjà, comptez environ 1 heure. Sinon, je vous fais un devis.",
   },
   {
-    question: 'Qui fournit les prises, les lampes et le ventilateur ?',
+    question: 'Qui fournit les prises, les lampes et le ventilateur ?',
     reponse:
-      "C'est moi. Je choisis du matériel solide, qui se répare, et je l'apporte. Son prix est écrit sur le devis : vous le connaissez avant de dire oui.",
+      "C'est moi. Je choisis du matériel solide, qui se répare, et je l'apporte. Son prix est écrit sur le devis : vous le connaissez avant de dire oui.",
   },
 ];
 ---
 
 <Base
-  title={`Électricien ${nom} (${codePostal}) | Prises, lumière, panne`}
-  description={`Prise à ajouter, lampe, ventilateur ou panne à ${nom} ? Je viens ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h à toute heure, déplacement et devis gratuits.`}
+  title={`Électricien ${nom} (${codePostal}) | Dépannage 7j/7, ${tauxHoraire}/h`}
+  description={`Panne, prise, lampe ou ventilateur à ${nom} ? Je viens ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h à toute heure, déplacement et devis gratuits. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
-    surtitre={nom}
+    fil={nom}
+    surtitre={`Dépannage d'urgence, ${entreprise.horairesCourts}`}
     titre={`Électricien à ${nom}`}
     image={photosCorentin.montage}
-    alt={photosCorentin.montage.alt}
+    alt={photosCorentin.montage.alt(`à ${nom}`)}
     legende="À gauche, je charge mes outils. À droite, je travaille sur un chantier."
+    preuves
   >
     <p>
-      Des multiprises partout, un coin trop sombre, une chambre trop chaude l'été ? J'ajoute ce qui manque chez vous, et je
-      répare aussi les pannes.
+      Une panne, une prise à ajouter, un ventilateur à poser ? Je viens chez vous à {nom} ({codePostal}), pour
+      {tauxEnPhrase}. Déplacement et devis gratuits.
     </p>
-    <p><strong>Déplacement et devis gratuits à {nom}. Je viens {entreprise.horaires}.</strong></p>
+    <p>
+      Des multiprises partout, un coin trop sombre, une chambre trop chaude l'été ? J'ajoute ce qui manque. Et en cas de
+      panne, j'arrive {entreprise.delai}.
+    </p>
   </IntroPage>
   <Reperes
-    titre="Une maison plus pratique, sans gros travaux"
+    titre={`Ajouter une prise, une lampe ou un ventilateur à ${nom}`}
     reperes={[...reperes]}
     lien={{ url: '/installation-electrique-avignon/', texte: 'Voir tous les travaux et leur durée' }}
   />
@@ -91,7 +96,7 @@ const questions = [
     lien={{ url: '/realisations/renovation-cuisine/', texte: 'Voir ma cuisine en photos' }}
   >
     <p>
-      J'ai refait toute l'électricité de ma cuisine : les prises, les lampes et le ventilateur de plafond. Je sais donc
+      J'ai refait toute l'électricité de ma cuisine : les prises, les lampes et le ventilateur de plafond. Je sais donc
       ce que ça change, une prise au bon endroit.
     </p>
     <p>Chez vous, je regarde d'abord comment vous vivez dans la pièce. Ensuite, on choisit ensemble.</p>
@@ -99,11 +104,11 @@ const questions = [
   <Avis
     liste={avisChoisi}
     titre="Cinq ventilateurs posés chez un client"
-    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
+    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
   />
-  <Tarif titre="Un prix simple" brume>
+  <Tarif titre={`Combien ça coûte à ${nom}`} brume>
     Vous payez mon temps de travail ({decompteTemps}) et le matériel. Venir jusqu'à {nom} ne vous coûte rien.
   </Tarif>
-  <Questions questions={questions} />
-  <AppelFinal titre={`Une prise, une lampe ou une panne à ${nom} ?`} devis />
+  <Questions titre="Prises, lampes, ventilateur : vos questions" questions={questions} />
+  <AppelFinal titre={`Une prise, une lampe ou une panne à ${nom} ?`} devis />
 </Base>

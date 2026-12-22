@@ -13,22 +13,28 @@ import Tarifs from '../components/installation/Tarifs.astro';
 import FaqInstallation from '../components/installation/FaqInstallation.astro';
 import AppelFinal from '../components/AppelFinal.astro';
 import { entreprise } from '../data/entreprise';
-import { tauxHoraire } from '../data/tarifs';
+import { tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 ---
 
 <Base
   title={`Installation électrique à Avignon | Devis gratuit, ${tauxHoraire}/h`}
-  description="Prises, éclairage, radiateurs, VMC, tableau électrique : vos travaux à Avignon, avec un prix connu avant de commencer. Déplacement et devis gratuits."
+  description={`Prises, lampes, radiateurs, VMC, tableau électrique à Avignon : ${tauxHoraire} TTC/h, prix connu avant de commencer. Déplacement et devis gratuits. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
-    surtitre="Installation électrique"
+    fil="Installation"
+    surtitre="Devis gratuit avant de commencer"
     titre={`Installation électrique à ${entreprise.ville}`}
     image="/realisations/cuisine-prises-led.webp"
-    alt={`Cuisine équipée de prises et d'un éclairage LED sous les meubles, posés par Corentin à ${entreprise.ville}`}
+    alt={`Cuisine équipée de prises et d'un éclairage LED sous les meubles, posés par Corentin, électricien à ${entreprise.ville}`}
+    preuves
   >
     <p>
-      Prises, éclairage, chauffage électrique, détecteurs de fumée ou prise pour voiture électrique : je réalise
-      vos petits travaux avec soin, avec des tarifs affichés et un devis gratuit avant de commencer.
+      Je pose vos prises, vos lampes et vos radiateurs, et je change votre tableau électrique, pour {tauxEnPhrase}.
+      Déplacement et devis gratuits, à {entreprise.ville} et dans les villes proches.
+    </p>
+    <p>
+      Je pose aussi vos détecteurs de fumée, votre VMC ou une prise pour voiture électrique. Plus bas, vous trouvez le
+      temps qu'il faut pour chaque travail.
     </p>
   </IntroPage>
   <Prestations />

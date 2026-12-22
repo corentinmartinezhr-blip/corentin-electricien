@@ -13,11 +13,12 @@ import Zone from '../components/accueil/Zone.astro';
 import Faq from '../components/accueil/Faq.astro';
 import AppelFinal from '../components/AppelFinal.astro';
 import { entreprise } from '../data/entreprise';
+import { tauxHoraire } from '../data/tarifs';
 ---
 
 <Base
   title="Électricien d'urgence à Avignon | Corentin Électricien"
-  description={`Dépannage électrique en urgence à Avignon, Le Pontet, Villeneuve-lès-Avignon et Les Angles : ${entreprise.horairesCourts}, ${entreprise.deplacement}. Appel ou WhatsApp.`}
+  description={`Panne électrique à Avignon ou dans les villes proches ? J'arrive ${entreprise.delaiCourt}, ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h, déplacement gratuit. ${entreprise.telephoneAffiche}`}
 >
   <Hero />
   <Services />

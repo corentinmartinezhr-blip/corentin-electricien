@@ -9,8 +9,8 @@ import policeTexte from '@fontsource-variable/manrope/files/manrope-latin-wght-n
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import MesureAudience from '../components/MesureAudience.astro';
-import { communes, entreprise } from '../data/entreprise';
-import { tauxHoraire } from '../data/tarifs';
+import { communes, communesEnPhrase, entreprise } from '../data/entreprise';
+import { TAUX_HORAIRE, tauxEnPhrase } from '../data/tarifs';
 
 interface Props {
   /** Balise <title> : ~60 caractères maximum, mot-clé principal en premier. */
@@ -40,11 +40,11 @@ const fiche = {
   name: entreprise.nom,
   legalName: `${entreprise.responsable} EI`,
   identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: entreprise.siret.replaceAll(' ', '') },
-  description: `Dépannage électrique d'urgence à ${entreprise.ville}, ${entreprise.deplacement}, ${entreprise.horaires}.`,
+  description: `Électricien indépendant. Dépannage électrique d'urgence et installation à ${communesEnPhrase}, ${entreprise.horaires}, ${entreprise.deplacement}. ${tauxEnPhrase}, à toute heure, déplacement et devis gratuits.`,
   url: Astro.site?.href,
   telephone: entreprise.telephoneInternational,
   email: entreprise.email,
-  sameAs: [entreprise.ficheGoogle],
+  sameAs: [entreprise.ficheGoogle, entreprise.fichePagesJaunes],
   knowsLanguage: entreprise.langues,
   address: {
     '@type': 'PostalAddress',
@@ -55,7 +55,7 @@ const fiche = {
   },
   image: [new URL('/portrait/corentin.webp', Astro.site).href, imagePartage.url],
   logo: new URL('/logo/logo-carre.svg', Astro.site).href,
-  priceRange: `${tauxHoraire} TTC de l'heure`,
+  priceRange: tauxEnPhrase,
   areaServed: communes.map((commune) => ({ '@type': 'City', name: commune })),
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
@@ -63,6 +63,20 @@ const fiche = {
     opens: entreprise.horairesDonnees.ouverture,
     closes: entreprise.horairesDonnees.fermeture,
   },
+  // Les deux services, chacun avec sa page et le même prix de l'heure (HUR = code officiel de l'heure).
+  makesOffer: [
+    { nom: "Dépannage électrique d'urgence", page: '/depannage-electrique-avignon/' },
+    { nom: 'Installation électrique', page: '/installation-electrique-avignon/' },
+  ].map(({ nom, page }) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: nom, url: new URL(page, Astro.site).href },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: TAUX_HORAIRE,
+      priceCurrency: 'EUR',
+      unitCode: 'HUR',
+    },
+  })),
 };
 // Sur l'accueil seulement : le nom du site, que Google peut afficher à la place de l'adresse dans ses résultats.
 const site = { '@type': 'WebSite', name: entreprise.nom, url: Astro.site?.href, publisher: { '@id': idEntreprise } };
@@ -81,7 +95,8 @@ const donneesStructurees = {
     <meta name="description" content={description} />
     <!-- Pas d'adresse de référence sur une page non indexée (404, merci, erreur) : ce serait un signal contradictoire. -->
     {indexable && <link rel="canonical" href={urlCanonique} />}
-    {(!estProduction || !indexable) && <meta name="robots" content="noindex, nofollow" />}
+    <!-- Page indexée : Google peut montrer nos photos en grand à côté du résultat. -->
+    <meta name="robots" content={estProduction && indexable ? 'max-image-preview:large' : 'noindex, nofollow'} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />

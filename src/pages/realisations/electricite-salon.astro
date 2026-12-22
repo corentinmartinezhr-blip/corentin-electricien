@@ -20,24 +20,25 @@ const couverture = p['couverture-avant-apres'];
 
 <Base
   title={`Électricité encastrée dans un salon à ${entreprise.ville} | Corentin`}
-  description={`À ${entreprise.ville}, deux points d'interrupteurs en va-et-vient et un nouveau circuit de prises encastrés dans un salon : saignées, gaines, plâtre, en photos.`}
+  description={`À ${entreprise.ville}, deux points d'interrupteurs en va-et-vient et un nouveau circuit de prises encastrés dans un salon : saignées, gaines, plâtre, en photos.`}
 >
   <IntroPage
-    surtitre="Électricité d'un salon"
+    fil="Électricité d'un salon"
+    surtitre="Chantier en photos"
     titre={`Électricité encastrée dans un salon à ${entreprise.ville} : interrupteurs et prises`}
     parent={{ texte: 'Réalisations', url: '/realisations/' }}
     image={{ dossier, ...couverture }}
     alt={couverture.alt}
   >
     <p>
-      De nouveaux interrupteurs et un nouveau circuit de prises, tout passé dans le mur : rien ne dépasse, ni fil, ni
+      De nouveaux interrupteurs et un nouveau circuit de prises, tout passé dans le mur : rien ne dépasse, ni fil, ni
       baguette.
     </p>
   </IntroPage>
 
   <Etape id="principe" surtitre="La méthode" titre="Comment on encastre">
     <p>
-      Pour cacher un câble, je creuse d'abord une saignée : une rainure dans le mur. J'y pose une gaine (un tuyau souple),
+      Pour cacher un câble, je creuse d'abord une saignée : une rainure dans le mur. J'y pose une gaine (un tuyau souple),
       puis je rebouche au plâtre. Une fois le mur repeint, on ne voit plus que l'interrupteur ou la prise.
     </p>
     <h3>Pourquoi une gaine, toujours</h3>
@@ -45,15 +46,15 @@ const couverture = p['couverture-avant-apres'];
       La norme électrique française, la NF&nbsp;C&nbsp;15-100, demande qu'on puisse remplacer un fil abîmé. Un fil noyé
       dans le plâtre, on ne peut plus le changer sans casser le mur. Dans une gaine, on le retire et on en passe un neuf.
       C'est pour ça qu'un câble noir classique (comme le 3G&nbsp;2,5, qui contient 3 fils), même avec son enveloppe, ne
-      s'encastre jamais directement : il passe dans une gaine.
+      s'encastre jamais directement : il passe dans une gaine.
     </p>
     <p>
       Il ne faut pas non plus la bourrer. On ne la remplit pas à plus d'un tiers environ (la règle du tiers), pour que
       les fils puissent glisser.
     </p>
     <p>
-      Deux façons de faire : la gaine préfilée, vendue avec les fils déjà dedans, ou la gaine vide dans laquelle on tire
-      les fils soi-même. Dans les deux cas, de simples fils suffisent : la gaine les protège déjà.
+      Deux façons de faire : la gaine préfilée, vendue avec les fils déjà dedans, ou la gaine vide dans laquelle on tire
+      les fils soi-même. Dans les deux cas, de simples fils suffisent : la gaine les protège déjà.
     </p>
   </Etape>
 
@@ -66,7 +67,7 @@ const couverture = p['couverture-avant-apres'];
     <h3>À l'entrée, près de l'arche</h3>
     <p>Un interrupteur en va-et-vient pour le plafonnier central.</p>
     <Carrousel
-      nom="Photos de l'interrupteur près de l'arche : avant, plâtre, après"
+      nom="Photos de l'interrupteur près de l'arche : avant, plâtre, après"
       dossier={dossier}
       photos={[
         p['interrupteur-01-avant-gaine-dans-la-saignee'],
@@ -76,12 +77,12 @@ const couverture = p['couverture-avant-apres'];
     />
     <h3>Près de la porte du couloir</h3>
     <p>
-      Un double interrupteur : un va-et-vient pour le plafonnier central, et un autre va-et-vient pour un deuxième
+      Un double interrupteur : un va-et-vient pour le plafonnier central, et un autre va-et-vient pour un deuxième
       luminaire.
     </p>
     <Carrousel
       slot="photos"
-      nom="Photos de l'interrupteur près du couloir : avant, plâtre, après"
+      nom="Photos de l'interrupteur près du couloir : avant, plâtre, après"
       dossier={dossier}
       photos={[
         p['lumiere-01-avant-saignee-et-gaines-au-plafond'],
@@ -93,12 +94,12 @@ const couverture = p['couverture-avant-apres'];
 
   <Etape id="prises" surtitre="Chantier 2" titre="Un nouveau circuit de prises">
     <p>
-      5 prises encastrées : 3 côte à côte au ras de la plinthe, et 2 de l'autre côté de la pièce. Avec celles qui
+      5 prises encastrées : 3 côte à côte au ras de la plinthe, et 2 de l'autre côté de la pièce. Avec celles qui
       existaient déjà, ce circuit alimente 8 prises en tout.
     </p>
     <Carrousel
       slot="photos"
-      nom="Photos du circuit de prises : plâtre, après, gros plan"
+      nom="Photos du circuit de prises : plâtre, après, gros plan"
       dossier={dossier}
       photos={[
         p['prise-02-platre-saignee-rebouchee'],

@@ -7,7 +7,7 @@ export const photosSalon = {
     "fichier": "renovation-maison-salon-couverture-avant-apres",
     "largeur": 1920,
     "hauteur": 1080,
-    "alt": "Avant et après : la saignée rebouchée au plâtre sur le pilier, puis le mur terminé avec son interrupteur près de la porte du couloir"
+    "alt": "Électricité encastrée dans un salon à Avignon, avant et après : la rainure rebouchée au plâtre, puis le mur blanc avec son interrupteur"
   },
   "lumiere-01-avant-saignee-et-gaines-au-plafond": {
     "fichier": "renovation-maison-salon-lumiere-01-avant-saignee-et-gaines-au-plafond",
@@ -55,7 +55,7 @@ export const photosSalon = {
     "fichier": "renovation-maison-salon-prise-04-apres-vue-d-ensemble",
     "largeur": 1440,
     "hauteur": 1920,
-    "alt": "Le même mur terminé : prise triple au ras de la plinthe et interrupteur près de la porte"
+    "alt": "Le même mur terminé : prise triple au ras de la plinthe et interrupteur près de la porte"
   },
   "prise-03-apres-prise-triple-encastree": {
     "fichier": "renovation-maison-salon-prise-03-apres-prise-triple-encastree",

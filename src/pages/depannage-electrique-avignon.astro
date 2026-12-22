@@ -18,38 +18,33 @@ import Avis from '../components/Avis.astro';
 import AppelFinal from '../components/AppelFinal.astro';
 import { avisDepannage } from '../data/avis';
 import { entreprise } from '../data/entreprise';
-import { offreDepannage } from '../data/tarifs';
+import { photosCorentin } from '../data/photos-corentin';
+import { offreDepannage, tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 
 // Photo du haut (27/11/2026, fournie par Corentin) : lui et son vélo électrique au sommet du rocher des Doms.
-// WebP de Corentin servi tel quel (1700 × 956) + version 960 px pour les téléphones.
 // L'ancienne photo du tableau (src/assets/realisations/tableau-electrique.webp) est gardée, plus affichée.
-const photoVelo = {
-  dossier: '/photos',
-  fichier: 'corentin-velo-electrique-rocher-des-doms-avignon',
-  largeur: 1700,
-  hauteur: 956,
-};
+const { velo } = photosCorentin;
 ---
 
 <Base
-  title={`Dépannage électrique Avignon | ${offreDepannage.prix}/h, même le dimanche`}
-  description={`Panne électrique à Avignon ? J'arrive en moins de 24 h, ${entreprise.horairesCourts}. ${offreDepannage.prix} TTC/h à toute heure, déplacement et devis gratuits.`}
+  title={`Dépannage électrique d'urgence à ${entreprise.ville} | 7j/7, ${tauxHoraire}/h`}
+  description={`Plus de courant, disjoncteur qui saute à Avignon ? J'arrive ${entreprise.delaiCourt}, ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h, même le dimanche. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
-    surtitre="Dépannage électrique d'urgence"
+    fil="Dépannage"
+    surtitre={entreprise.horaires}
     titre={`Dépannage électrique en urgence à ${entreprise.ville}`}
-    image={photoVelo}
-    alt={`Corentin, électricien d'urgence à ${entreprise.ville}, debout à côté de son vélo électrique chargé de sacoches, au sommet du rocher des Doms, au-dessus du Rhône`}
+    image={velo}
+    alt={velo.alt(`d'urgence à ${entreprise.ville}`)}
+    preuves
   >
     <p>
-      Plus de courant, un disjoncteur qui saute, une prise qui ne marche plus ? J'arrive {entreprise.deplacement},
-      même dans {entreprise.ville} intra-muros, {entreprise.delai}. {entreprise.delaiRapide}
+      J'arrive {entreprise.delai}, pour {tauxEnPhrase}. Déplacement et devis gratuits. Même prix le soir, le dimanche et
+      les jours fériés. <strong>{offreDepannage.promesse}</strong>
     </p>
     <p>
-      <strong>
-        {entreprise.horaires}. Déplacement et devis gratuits, puis {offreDepannage.prix}
-        {offreDepannage.unite}. {offreDepannage.promesse}
-      </strong>
+      Plus de courant, un disjoncteur qui saute ? Je viens {entreprise.deplacement}, même dans {entreprise.ville}
+      intra-muros. {entreprise.delaiRapide}
     </p>
   </IntroPage>
   <Tarif />

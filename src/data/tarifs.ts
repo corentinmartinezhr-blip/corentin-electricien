@@ -19,11 +19,12 @@ export interface GroupeForfaits {
 const euros = (montant: number) =>
   `${montant.toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(montant) ? 0 : 2 })} €`; // espace insécable : jamais « 65 » et « € » sur deux lignes
 
-const TAUX_HORAIRE = 65;
+export const TAUX_HORAIRE = 65; // le nombre seul, pour les données structurées
 const parHeure = (montant: number) => `${euros(montant)} / h`;
 
 // Un seul prix, à toute heure et tous les jours (Corentin, 22/12/2026 : plus de majoration le soir, le dimanche ni les jours fériés).
 export const tauxHoraire = euros(TAUX_HORAIRE);
+export const tauxEnPhrase = `${tauxHoraire} TTC de l'heure`;
 export const decompteTemps = "1 heure minimum, puis par quart d'heure";
 
 // ---------- Dépannage ----------

@@ -1,7 +1,8 @@
 ---
 import NumeroCopiable from './NumeroCopiable.astro';
-import { entreprise } from '../data/entreprise';
+import { communes, entreprise } from '../data/entreprise';
 import { menu } from '../data/navigation';
+import { pageDeVille } from '../data/villes';
 
 const annee = new Date().getFullYear();
 ---
@@ -18,9 +19,15 @@ const annee = new Date().getFullYear();
     />
     <div class="pied__infos">
       <p>
-        Électricien d'urgence à {entreprise.ville} et dans les villes proches<br />
+        Électricien d'urgence à {entreprise.ville}<br />
+        {entreprise.horaires}<br />
         <NumeroCopiable />
       </p>
+      <!-- Les villes en toutes lettres, sur chaque page : Google et les IA savent où Corentin travaille. -->
+      <nav class="pied__nav" aria-label="Zone d'intervention">
+        <span>Déplacement gratuit :</span>
+        {communes.map((commune) => <a href={pageDeVille(commune) ?? '/'}>{commune}</a>)}
+      </nav>
       <nav class="pied__nav" aria-label="Pages du site">
         <a href="/">Accueil</a>
         {menu.map(({ url, texte }) => <a href={url}>{texte}</a>)}
@@ -66,7 +73,7 @@ const annee = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
-    margin-bottom: 0.5rem;
+    margin-block: 1rem;
   }
 
   .pied__copyright {
