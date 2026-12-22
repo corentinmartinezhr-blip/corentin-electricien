@@ -73,9 +73,8 @@ const questions = [
   <IntroPage
     surtitre={nom}
     titre="Électricien au Pontet"
-    image={photoTableau}
-    alt="Tableau électrique ouvert, avec ses câbles bien rangés"
-    legende="Un tableau que j'ai posé à Villeneuve-lès-Avignon."
+    image={photosCorentin.portrait}
+    alt={photosCorentin.portrait.alt}
   >
     <p>
       La cuisine marche, mais le salon est dans le noir ? C'est une panne courante. Je trouve d'où elle vient et je remets
@@ -93,7 +92,8 @@ const questions = [
   <Recit
     surtitre="Votre électricien"
     titre="Vous m'appelez, c'est moi qui viens"
-    photo={photosCorentin.portrait}
+    photo={photoTableau}
+    legende="Un tableau que j'ai posé à Villeneuve-lès-Avignon."
   >
     <p>
       Je travaille seul : la personne au téléphone est celle qui sonne chez vous.

@@ -58,9 +58,9 @@ const questions = [
       "Une lampe prévue pour l'extérieur et un fil électrique qui arrive jusque-là. Si le fil existe déjà, comptez environ 1 heure. Sinon, je vous fais un devis.",
   },
   {
-    question: 'Dois-je acheter le matériel moi-même ?',
+    question: 'Qui fournit les prises, les fils et le reste du matériel ?',
     reponse:
-      "Comme vous voulez. Je peux l'apporter, ou poser celui que vous avez choisi. Envoyez-moi une photo sur WhatsApp avant : je vous dis s'il convient.",
+      "C'est moi. Je choisis du matériel solide, qui se répare, et je l'apporte. Son prix est écrit sur le devis : vous le connaissez avant de dire oui.",
   },
 ];
 ---
@@ -72,9 +72,9 @@ const questions = [
   <IntroPage
     surtitre={nom}
     titre={`Électricien à ${nom}`}
-    image={photoVentilateur}
-    alt="Ventilateur de plafond en bois en marche"
-    legende="Le ventilateur que j'ai posé chez moi."
+    image={photosCorentin.montage}
+    alt={photosCorentin.montage.alt}
+    legende="À gauche, je charge mes outils. À droite, je travaille sur un chantier."
   >
     <p>
       Des multiprises partout, un coin trop sombre, une chambre trop chaude l'été ? J'ajoute ce qui manque chez vous, et je
@@ -90,8 +90,8 @@ const questions = [
   <Recit
     surtitre="Qui vient chez vous"
     titre="Bonjour, moi c'est Corentin"
-    photo={photosCorentin.miroir}
-    legende="Chez moi, après avoir refait ma cuisine."
+    photo={photoVentilateur}
+    legende="Le ventilateur que j'ai posé chez moi."
     lien={{ url: '/realisations/renovation-cuisine/', texte: 'Voir ma cuisine en photos' }}
   >
     <p>

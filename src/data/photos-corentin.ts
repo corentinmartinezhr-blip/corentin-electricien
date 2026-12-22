@@ -1,4 +1,5 @@
-// Photos de Corentin pour les pages de ville (demande de Corentin, 22/12/2026 : alterner chantiers et photos de lui).
+// Couvertures des pages de ville : toujours une photo de Corentin (sa demande, 22/12/2026), trois en alternance.
+// Les photos de chantier vont plus bas dans la page.
 // Elles ne disent jamais que la photo est prise dans la ville de la page.
 export const photosCorentin = {
   velo: {
@@ -8,21 +9,14 @@ export const photosCorentin = {
     hauteur: 956,
     alt: 'Corentin, électricien, debout à côté de son vélo électrique chargé de sacoches, au-dessus du Rhône',
   },
-  // Recadrée : des passants étaient visibles à droite.
-  outils: {
+  // Montage de deux vraies photos côte à côte, avec une séparation visible (demande de Corentin, 22/12/2026).
+  // Accord de la cliente donné à Corentin pour la photo sur l'échelle. Ne jamais dire son nom ni son adresse.
+  montage: {
     dossier: '/photos',
-    fichier: 'corentin-outils-velo-electrique-nuit',
-    largeur: 1290,
-    hauteur: 1290,
-    alt: 'Corentin attache ses outils sur son vélo électrique, le soir',
-  },
-  // Accord de la cliente donné à Corentin (22/12/2026). Ne jamais dire son nom ni son adresse.
-  echelle: {
-    dossier: '/photos',
-    fichier: 'corentin-echelle-pose-grille',
-    largeur: 1333,
+    fichier: 'corentin-electricien-velo-et-chantier',
+    largeur: 1332,
     hauteur: 1000,
-    alt: 'Corentin sur une échelle, lampe frontale sur la tête, pose une grille sur un mur',
+    alt: 'Deux photos de Corentin : il attache ses outils sur son vélo électrique le soir, et il pose une grille en haut d\'une échelle',
   },
   portrait: {
     dossier: '/portrait',
@@ -31,12 +25,5 @@ export const photosCorentin = {
     largeur: 1086,
     hauteur: 1448,
     alt: 'Corentin, électricien, souriant, avec le logo Corentin Électricien sur son sweat',
-  },
-  miroir: {
-    dossier: '/realisations/renovation-cuisine',
-    fichier: 'renovation-cuisine-conclusion-corentin-au-miroir',
-    largeur: 1080,
-    hauteur: 1920,
-    alt: 'Corentin sourit et fait coucou dans un miroir',
   },
 };
