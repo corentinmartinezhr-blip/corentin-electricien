@@ -6,6 +6,7 @@ import '../styles/global.css';
 // Préchargement des polices latines (titres et texte) pour un affichage plus rapide.
 import policeTitres from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import policeTexte from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import BandeauConges from '../components/BandeauConges.astro';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import MesureAudience from '../components/MesureAudience.astro';
@@ -124,6 +125,7 @@ const donneesStructurees = {
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <BandeauConges />
     <EnTete />
     <main id="contenu">
       <slot />

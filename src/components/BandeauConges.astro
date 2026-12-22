@@ -1,0 +1,46 @@
+---
+// Bandeau de congés, en haut de toutes les pages (accord de Corentin, 22/12/2026).
+// Il disparaît seul à la première publication du site faite à partir du jour de la reprise.
+// « data-nosnippet » : Google ne reprend pas ce texte dans ses résultats ni dans ses réponses IA, où il pourrait
+// rester affiché après la reprise.
+const reprise = new Date('2027-01-02T00:00:00+01:00');
+const enConges = Date.now() < reprise.getTime();
+---
+
+{
+  enConges && (
+    <section class="bandeau" aria-label="Congés" data-nosnippet>
+      <p class="conteneur">
+        <strong>
+          En congés jusqu'au 1<sup>er</sup> janvier.
+        </strong>{' '}
+        Je reprends les dépannages le 2 janvier. <a href="/contact/">Écrivez-moi</a>&nbsp;: je vous réponds à mon retour.
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .bandeau {
+    background: var(--vert-olive);
+    color: var(--ivoire);
+    text-align: center;
+  }
+
+  .bandeau p {
+    margin: 0 auto;
+    padding-block: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .bandeau a {
+    color: inherit;
+    font-weight: 700;
+  }
+
+  /* Le « er » ne doit pas écarter les lignes. */
+  .bandeau sup {
+    line-height: 0;
+  }
+</style>
