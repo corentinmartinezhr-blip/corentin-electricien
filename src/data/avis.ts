@@ -20,11 +20,26 @@ export interface Avis {
 }
 
 // Note moyenne et nombre total d'avis affichés sur la fiche Google (à recopier à chaque ajout).
-export const bilan = { note: 5, nombre: 9 }; // 10/12/2026, chiffres donnés par Corentin
-/** « 5/5 sur 9 avis Google » : la même phrase partout. */
+export const bilan = { note: 5, nombre: 11 }; // 24/12/2026 : 9 avis au 10/12, plus Bernard et Pedro
+/** « 5/5 sur 11 avis Google » : la même phrase partout. */
 export const bilanEnPhrase = `${bilan.note.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}/5 sur ${bilan.nombre} avis Google`;
 
 export const avis: Avis[] = [
+  {
+    auteur: 'Bernard S.',
+    date: '2026-12-22',
+    note: 5,
+    affiche: false, // montré sur la page de Vedène : il cite la ville
+    texte:
+      "Le disjoncteur de ma cuisine, de mon appartement de Vedène, n'arrêtait pas de sauter. En réalité, un circuit sous les toits était repiqué sur ce disjoncteur, et le transformateur d'une prise avait pris l'eau. Corentin a rapidement identifié et sécurisé la ligne en moins d'une heure et m'a tout expliqué pendant l'intervention. Il me reste à aller chercher le transformateur. Très réactif, il est intervenu rapidement.",
+  },
+  {
+    auteur: 'Pedro',
+    date: '2026-12-22',
+    note: 5,
+    affiche: false, // pas encore placé ; ville inconnue : ne pas en citer
+    texte: "Ça c'est très bien passé je recommande",
+  },
   {
     // Une entreprise (location courte durée) : son nom tel quel, pas de prénom + initiale.
     auteur: 'MADO Home Services',

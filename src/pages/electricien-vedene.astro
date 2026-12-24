@@ -16,7 +16,7 @@ import { decompteTemps, tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 import { villes } from '../data/villes';
 
 const { nom, codePostal } = villes.vedene;
-const avisChoisi = avis.filter((un) => un.auteur === 'Rudy S.');
+const avisChoisi = avis.filter((un) => un.auteur === 'Bernard S.'); // le seul avis qui cite Vedène
 
 const reperes = [
   {
@@ -103,8 +103,8 @@ const questions = [
   </Recit>
   <Avis
     liste={avisChoisi}
-    titre="Cinq ventilateurs posés chez un client"
-    selection="Un avis choisi parmi mes avis 5 étoiles, pour son sujet : Google ne dit pas dans quelle ville habite la personne."
+    titre={`Un disjoncteur qui sautait, à ${nom}`}
+    selection={`J'ai choisi cet avis 5 étoiles parce qu'il parle de ${nom}. Je n'ai rien changé au texte.`}
   />
   <Tarif titre={`Combien ça coûte à ${nom}`} brume>
     Vous payez mon temps de travail ({decompteTemps}) et le matériel. Venir jusqu'à {nom} ne vous coûte rien.
