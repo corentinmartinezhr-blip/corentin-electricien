@@ -4,6 +4,7 @@
 // Données : src/data/tarifs.ts.
 import GrilleTarifs from '../GrilleTarifs.astro';
 import Icone from '../Icone.astro';
+import Exemples from './Exemples.astro';
 import { decompteTemps, interventionsInstallation, tauxInstallation } from '../../data/tarifs';
 ---
 
@@ -34,6 +35,8 @@ import { decompteTemps, interventionsInstallation, tauxInstallation } from '../.
     <div class="grilles">
       {interventionsInstallation.map(({ titre, lignes }) => <GrilleTarifs titre={titre} lignes={lignes} />)}
     </div>
+
+    <Exemples />
   </div>
 </section>
 

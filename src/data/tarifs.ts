@@ -95,3 +95,46 @@ export const interventionsInstallation: GroupeForfaits[] = [
   },
 ];
 
+
+// ---------- Vraies interventions, avec leur temps et leur prix (accord de Corentin, 24/12/2026) ----------
+// Jamais le nom d'un client ni d'une résidence. Seulement des prix payés, confirmés par une facture ou par Corentin.
+// Le prix se calcule tout seul : temps compté × taux horaire + matériel.
+interface Intervention {
+  titre: string;
+  recit: string;
+  heures: number; // temps compté, 1 heure minimum
+  materiel?: { quoi: string; prix: number };
+}
+
+const interventions: Intervention[] = [
+  {
+    // Prix donné par Corentin le 24/12/2026.
+    titre: 'Un disjoncteur de cuisine qui sautait, à Vedène',
+    recit:
+      "Un autre circuit, sous les toits, était branché sur ce disjoncteur, et le transformateur d'une prise avait pris l'eau. J'ai trouvé la cause et mis la ligne en sécurité.",
+    heures: 1,
+  },
+  {
+    // Facture du 15/12/2026.
+    titre: 'Une ligne prolongée pour un four, à Sorgues',
+    recit: "Le fil n'arrivait pas au bon endroit. Je l'ai prolongé, j'ai posé la prise et changé le disjoncteur.",
+    heures: 1.5,
+    materiel: { quoi: 'Fil, tube et disjoncteur', prix: 60.5 },
+  },
+];
+
+const dureeLisible = (heures: number) => {
+  const minutes = Math.round((heures % 1) * 60);
+  return `${Math.floor(heures)} h${minutes ? ` ${minutes}` : ''}`; // espaces insécables
+};
+
+export const exemplesInterventions = interventions.map(({ titre, recit, heures, materiel }) => ({
+  titre,
+  recit,
+  lignes: [
+    { quoi: 'Temps compté', combien: dureeLisible(heures) },
+    { quoi: 'Travail', combien: euros(heures * TAUX_HORAIRE) },
+    ...(materiel ? [{ quoi: materiel.quoi, combien: euros(materiel.prix) }] : []),
+  ],
+  total: euros(heures * TAUX_HORAIRE + (materiel?.prix ?? 0)),
+}));

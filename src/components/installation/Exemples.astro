@@ -1,0 +1,88 @@
+---
+// De vraies interventions avec leur temps et leur prix (accord de Corentin, 24/12/2026), sous la grille des temps.
+// Données : src/data/tarifs.ts.
+import { exemplesInterventions, tauxInstallation } from '../../data/tarifs';
+---
+
+<div class="exemples">
+  <h3>De vraies interventions, avec leur temps et leur prix</h3>
+  <p>Le prix de l'heure est toujours le même ({tauxInstallation}) et le déplacement est gratuit.</p>
+  <ul class="liste-nue" role="list">
+    {
+      exemplesInterventions.map(({ titre, recit, lignes, total }) => (
+        <li class="carte">
+          <h4>{titre}</h4>
+          <p>{recit}</p>
+          <dl>
+            {[...lignes, { quoi: 'Prix payé', combien: total }].map(({ quoi, combien }) => (
+              <div>
+                <dt>{quoi}</dt>
+                <dd>{combien}</dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .exemples {
+    margin-top: 3rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Le détail du prix reste en bas : les totaux s'alignent d'une carte à l'autre. */
+  .carte {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h4 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-titre);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .carte p {
+    margin-bottom: 1rem;
+  }
+
+  dl {
+    margin: auto 0 0;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--bordure);
+  }
+
+  dl div:last-child {
+    padding-bottom: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+</style>
