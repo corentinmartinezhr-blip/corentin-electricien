@@ -111,6 +111,10 @@ const questions = [
   <Tarif titre="Le prix d'un dépannage au Pontet" brume>
     Chercher la panne fait partie du travail, donc je compte ce temps ({decompteTemps}). Mais si je ne trouve pas, vous ne
     payez rien.
+    <Fragment slot="suite">
+      La panne venait d'une vieille prise ? Je peux changer les autres pendant que je suis là. Regardez
+      <a href="/installation-electrique-avignon/#tarifs">combien de temps prend chaque petit travail</a>.
+    </Fragment>
   </Tarif>
   <Questions titre="Panne de courant : vos questions" questions={questions} />
   <AppelFinal titre="Une pièce sans courant au Pontet ?" />

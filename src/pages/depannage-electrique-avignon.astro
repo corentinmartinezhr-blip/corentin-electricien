@@ -1,6 +1,7 @@
 ---
 // Page Dépannage : /depannage-electrique-avignon/ (recherches visées : « dépannage électrique urgence Avignon »,
-// « électricien urgence Avignon », « recherche de panne électrique Avignon »).
+// « électricien urgence Avignon », « recherche de panne électrique Avignon », « panne chauffe-eau Avignon »).
+// 24/12/2026 : le mot « électricien » dans le titre et la première phrase, chauffe-eau et radiateur en panne ajoutés.
 // Positionnement du 30/10/2026 : dépannage d'urgence, 7j/7 de 7h à 22h, moins de 24 h, à vélo électrique.
 // Ordre voulu par Corentin : haut de page, tarifs, pannes, bons réflexes, puis la FAQ urgence.
 // Section électroménager mise de côté le 28/11/2026 (focus sur le dépannage d'urgence) : voir docs/de-cote.md.
@@ -27,7 +28,7 @@ const { velo } = photosCorentin;
 ---
 
 <Base
-  title={`Dépannage électrique d'urgence à ${entreprise.ville} | 7j/7, ${tauxHoraire}/h`}
+  title={`Dépannage électrique à ${entreprise.ville} : électricien d'urgence, ${tauxHoraire}/h`}
   description={`Plus de courant, disjoncteur qui saute à Avignon ? J'arrive ${entreprise.delaiCourt}, ${entreprise.horairesCourts}. ${tauxHoraire} TTC/h, même le dimanche. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
@@ -39,8 +40,8 @@ const { velo } = photosCorentin;
     preuves
   >
     <p>
-      J'arrive {entreprise.delai}, pour {tauxEnPhrase}. Déplacement et devis gratuits. Même prix le soir, le dimanche et
-      les jours fériés. <strong>{offreDepannage.promesse}</strong>
+      Électricien à {entreprise.ville}, j'arrive {entreprise.delai}. C'est {tauxEnPhrase}, même le soir et le dimanche.
+      Déplacement et devis gratuits. <strong>{offreDepannage.promesse}</strong>
     </p>
     <p>
       Plus de courant, un disjoncteur qui saute ? Je viens {entreprise.deplacement}, même dans {entreprise.ville}

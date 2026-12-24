@@ -62,6 +62,7 @@ export const tarifElectromenager: LigneTarif[] = [
 ];
 
 // ---------- Installation : temps estimés (Corentin, 30/10/2026), facturés au taux horaire ----------
+// Sonnette et disjoncteur ajoutés le 24/12/2026 (remplacements simples).
 export const tauxInstallation = `${euros(TAUX_HORAIRE)} TTC`;
 
 export const interventionsInstallation: GroupeForfaits[] = [
@@ -72,6 +73,8 @@ export const interventionsInstallation: GroupeForfaits[] = [
       { prestation: 'Ajouter une prise', detail: 'À côté d’une prise qui existe déjà', prix: 'Environ 1 h' },
       { prestation: 'Prise internet (RJ45) ou TV', detail: 'Remplacement', prix: 'Moins d’1 h' },
       { prestation: 'Remplacer une lampe ou un plafonnier', prix: 'Moins d’1 h' },
+      { prestation: 'Remplacer une sonnette', prix: 'Moins d’1 h' },
+      { prestation: 'Remplacer un disjoncteur', detail: 'Un petit bouton du tableau électrique', prix: 'Moins d’1 h' },
       { prestation: 'Lumière extérieure ou détecteur de présence', detail: 'Là où un fil électrique arrive déjà', prix: 'Environ 1 h' },
       { prestation: 'Remplacer un radiateur ou un sèche-serviettes', prix: 'Environ 1 h' },
       { prestation: 'Thermostat ou programmateur de radiateur', prix: 'Moins d’1 h' },

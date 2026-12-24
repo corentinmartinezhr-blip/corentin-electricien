@@ -41,7 +41,7 @@ const fiche = {
   name: entreprise.nom,
   legalName: `${entreprise.responsable} EI`,
   identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: entreprise.siret.replaceAll(' ', '') },
-  description: `Électricien indépendant. Dépannage électrique d'urgence et installation à ${communesEnPhrase}, ${entreprise.horaires}, ${entreprise.deplacement}. ${tauxEnPhrase}, à toute heure, déplacement et devis gratuits.`,
+  description: `Artisan électricien. Dépannage électrique d'urgence, petits travaux et installation à ${communesEnPhrase}, ${entreprise.horaires}, ${entreprise.deplacement}. ${tauxEnPhrase}, à toute heure, déplacement et devis gratuits.`,
   url: Astro.site?.href,
   telephone: entreprise.telephoneInternational,
   email: entreprise.email,
@@ -67,7 +67,7 @@ const fiche = {
   // Les deux services, chacun avec sa page et le même prix de l'heure (HUR = code officiel de l'heure).
   makesOffer: [
     { nom: "Dépannage électrique d'urgence", page: '/depannage-electrique-avignon/' },
-    { nom: 'Installation électrique', page: '/installation-electrique-avignon/' },
+    { nom: 'Petits travaux et installation électrique', page: '/installation-electrique-avignon/' },
   ].map(({ nom, page }) => ({
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name: nom, url: new URL(page, Astro.site).href },

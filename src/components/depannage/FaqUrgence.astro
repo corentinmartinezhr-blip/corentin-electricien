@@ -45,6 +45,17 @@ const questions = [
     reponse:
       "Arrêtez de l'utiliser. Baissez d'abord le disjoncteur de la pièce, puis débranchez ce qui est branché dessus. Ne touchez pas la prise si elle est noircie ou très chaude. Appelez-moi : une prise qui chauffe peut provoquer un incendie. S'il y a de la fumée ou des flammes, éloignez-vous et appelez les pompiers (18) ou le 112.",
   },
+  // Chauffe-eau et radiateur (24/12/2026) : la page Morières traite le même sujet avec d'autres questions.
+  {
+    question: 'Mon chauffe-eau ne chauffe plus : que faire ?',
+    reponse:
+      "S'il y a de l'eau par terre, baissez le disjoncteur du chauffe-eau (son bouton dans le tableau électrique) et appelez un plombier. Sinon, regardez ce bouton. S'il est baissé, remontez-le une seule fois et attendez le lendemain, car l'eau chauffe souvent la nuit. S'il redescend, ou si l'eau reste froide, appelez-moi : je m'occupe de la partie électrique.",
+  },
+  {
+    question: 'Un radiateur électrique reste froid : que vérifier ?',
+    reponse:
+      "D'abord son réglage : il est peut-être sur arrêt. Ensuite son disjoncteur, dans le tableau électrique. Si un seul radiateur est froid, la panne vient souvent de lui. S'ils sont tous froids, elle vient plutôt du tableau ou du boîtier qui règle le chauffage. Dans les deux cas, je cherche et je vous explique.",
+  },
   {
     question: 'Dans quelles villes intervenez-vous ?',
     reponse: `Je viens dans ces villes : ${communesEnPhrase}. À ${entreprise.ville}, je viens aussi intra-muros, à l'intérieur des remparts. Le déplacement est gratuit partout dans ces villes.`,
@@ -69,8 +80,8 @@ const questions = [
     </ListeQuestions>
     <!-- Lien vers la page Installation depuis le texte : aide Google à la juger utile (elle est aussi dans le menu). -->
     <p class="autres-travaux">
-      Je fais aussi de petits travaux d'installation : prises, luminaires, radiateurs.
-      <a href="/installation-electrique-avignon/">Voir l'installation électrique</a>
+      Rien en panne, mais une prise, une lampe ou une sonnette à changer ? Voyez les
+      <a href="/installation-electrique-avignon/">petits travaux que je fais</a>, avec le temps qu'il faut.
     </p>
   </div>
 </section>

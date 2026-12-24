@@ -25,12 +25,13 @@ const prestations = [
   {
     icone: 'bouclier',
     titre: 'Sécurité et accès',
-    texte: 'Détecteurs de fumée, interphones et interphones avec caméra (visiophones).',
+    texte: 'Sonnettes, détecteurs de fumée, interphones et interphones avec caméra (visiophones).',
   },
   {
     icone: 'outils',
     titre: 'Nouvelles lignes et tableau',
-    texte: 'Une ligne électrique rien que pour votre plaque de cuisson, votre four ou votre lave-linge. Remplacement du tableau électrique.',
+    texte:
+      'Une ligne électrique rien que pour votre plaque de cuisson, votre four ou votre lave-linge. Je change aussi le tableau électrique, ou seulement un disjoncteur (le petit bouton qui coupe le courant en cas de danger).',
   },
   {
     icone: 'voiture',
@@ -51,7 +52,7 @@ const etapes = [
 <section class="section" aria-labelledby="prestations-titre">
   <div class="conteneur">
     <span class="surtitre">Mes prestations</span>
-    <h2 id="prestations-titre">Petits travaux et installation</h2>
+    <h2 id="prestations-titre">Les travaux d'électricité que je fais chez vous</h2>
     <ul class="liste-nue prestations" role="list">
       {
         prestations.map(({ icone, titre, texte }) => (

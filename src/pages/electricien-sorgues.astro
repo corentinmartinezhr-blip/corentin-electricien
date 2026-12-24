@@ -110,6 +110,10 @@ const questions = [
   <Tarif titre="Le prix pour brancher un four ou une plaque" brume>
     Vous choisissez votre four ou votre plaque. Je fournis le reste : le fil, la prise, le disjoncteur. Vous payez mon
     temps de travail ({decompteTemps}) et ce matériel. Pour une nouvelle ligne, vous avez le devis avant de dire oui.
+    <Fragment slot="suite">
+      Plus de courant dans la cuisine au moment du repas ? Ne remontez pas le bouton dix fois : lisez
+      <a href="/depannage-electrique-avignon/#questions">ce qu'il faut faire en cas de panne</a>, puis appelez-moi.
+    </Fragment>
   </Tarif>
   <Questions titre="Four et plaque : vos questions" questions={questions} />
   <AppelFinal titre={`Un appareil à brancher à ${nom} ?`} devis />

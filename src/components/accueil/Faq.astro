@@ -3,9 +3,21 @@
 // page Dépannage (FaqUrgence), pour ne pas avoir deux fois le même texte aux yeux de Google.
 import ListeQuestions from '../ListeQuestions.astro';
 import NumeroCopiable from '../NumeroCopiable.astro';
+import { entreprise } from '../../data/entreprise';
+import { tauxHoraire } from '../../data/tarifs';
 
 // Question « Réparez-vous l'électroménager ? » mise de côté le 28/11/2026 (voir docs/de-cote.md).
-const questions: { question: string; reponse: string }[] = [];
+const questions = [
+  {
+    question: 'Venez-vous pour une seule prise ou une seule lampe ?',
+    reponse: `Oui, un petit travail suffit. La première heure est comptée en entier (${tauxHoraire}), plus la pièce. Avant ma visite, faites le tour de chez vous : une lampe qui clignote, un interrupteur cassé ? Je peux souvent tout réparer le même jour.`,
+  },
+  {
+    question: 'Travaillez-vous aussi pour les professionnels ?',
+    reponse:
+      "Oui : hôtels, restaurants, commerces, locations de vacances, immeubles. Le prix de l'heure est le même que pour une maison. Le devis est gratuit, la facture est à votre nom, et je vous écris un compte rendu si vous en avez besoin.",
+  },
+];
 ---
 
 <section class="section section--brume" aria-labelledby="faq-titre">
@@ -13,6 +25,16 @@ const questions: { question: string; reponse: string }[] = [];
     <span class="surtitre">Questions fréquentes</span>
     <h2 id="faq-titre">Vos questions</h2>
     <ListeQuestions questions={questions}>
+      <!-- Question posée à Google et aux IA : la réponse aide vraiment à choisir, même un autre électricien. -->
+      <details>
+        <summary><h3>Comment choisir un électricien à {entreprise.ville} ?</h3></summary>
+        <p>
+          Avant de dire oui, demandez le prix de l'heure, le prix du déplacement et un devis écrit. Vérifiez son numéro
+          SIRET : il montre que l'entreprise existe. Demandez aussi son assurance décennale : elle paie les réparations si
+          un gros défaut apparaît dans les 10 ans. Enfin, lisez ses derniers avis. Les miens sont sur cette page, avec mon
+          prix. Mon numéro SIRET est dans les <a href="/mentions-legales/">mentions légales</a>.
+        </p>
+      </details>
       <details>
         <summary><h3>Comment vous contacter ?</h3></summary>
         <p>
@@ -23,7 +45,8 @@ const questions: { question: string; reponse: string }[] = [];
     </ListeQuestions>
     <p class="faq__suite">
       Une panne de courant, un disjoncteur qui saute&nbsp;? Les réponses sont sur la page
-      <a href="/depannage-electrique-avignon/#questions">dépannage d'urgence</a>.
+      <a href="/depannage-electrique-avignon/#questions">dépannage d'urgence</a>. Une prise, une lampe, un radiateur à
+      changer&nbsp;? Voyez la page <a href="/installation-electrique-avignon/#questions">petits travaux et installation</a>.
     </p>
   </div>
 </section>

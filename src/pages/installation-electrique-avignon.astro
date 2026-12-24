@@ -1,6 +1,8 @@
 ---
-// Page Installation : /installation-electrique-avignon/ (recherches visées : « installation électrique Avignon »,
-// « pose luminaire Avignon », « installation prise électrique Avignon »).
+// Page Installation : /installation-electrique-avignon/ (recherches visées : « petits travaux électriques Avignon »,
+// « installation électrique Avignon », « pose luminaire Avignon », « installation prise électrique Avignon »).
+// 24/12/2026 (demande de Corentin : faire du volume avec les remplacements simples) : les petits travaux passent
+// devant dans le titre et les premières phrases. L'adresse ne change pas et les gros travaux restent.
 // Ordre demandé par Corentin : tarifs avant les réalisations.
 // De retour dans le menu le 14/11/2026 (demande de Corentin), après deux semaines hors menu. FAQ dédiée.
 // Carte Installation sur l'accueil (Services) depuis le 14/11/2026.
@@ -17,29 +19,29 @@ import { tauxEnPhrase, tauxHoraire } from '../data/tarifs';
 ---
 
 <Base
-  title={`Installation électrique à Avignon | Devis gratuit, ${tauxHoraire}/h`}
-  description={`Prises, lampes, radiateurs, VMC, tableau électrique à Avignon : ${tauxHoraire} TTC/h, prix connu avant de commencer. Déplacement et devis gratuits. ${entreprise.telephoneAffiche}`}
+  title={`Petits travaux et installation électrique à Avignon | ${tauxHoraire}/h`}
+  description={`Électricien à Avignon pour une prise, une lampe, un radiateur ou un tableau électrique. ${tauxHoraire} TTC/h, déplacement et devis gratuits. ${entreprise.telephoneAffiche}`}
 >
   <IntroPage
     fil="Installation"
     surtitre="Devis gratuit avant de commencer"
-    titre={`Installation électrique à ${entreprise.ville}`}
+    titre={`Petits travaux et installation électrique à ${entreprise.ville}`}
     image="/realisations/cuisine-prises-led.webp"
     alt={`Cuisine équipée de prises et d'un éclairage LED sous les meubles, posés par Corentin, électricien à ${entreprise.ville}`}
     preuves
   >
     <p>
-      Je pose vos prises, vos lampes et vos radiateurs, et je change votre tableau électrique, pour {tauxEnPhrase}.
-      Déplacement et devis gratuits, à {entreprise.ville} et dans les villes proches.
+      Je suis électricien à {entreprise.ville} et je me déplace aussi pour une seule prise ou une lampe à changer : une
+      heure suffit souvent. C'est {tauxEnPhrase}, déplacement et devis gratuits.
     </p>
     <p>
-      Je pose aussi vos détecteurs de fumée, votre VMC ou une prise pour voiture électrique. Plus bas, vous trouvez le
-      temps qu'il faut pour chaque travail.
+      Je change aussi vos interrupteurs, vos radiateurs et votre tableau électrique, à {entreprise.ville} et dans les
+      villes proches.
     </p>
   </IntroPage>
   <Prestations />
   <Tarifs />
   <Realisations />
   <FaqInstallation />
-  <AppelFinal />
+  <AppelFinal titre="Une prise, une lampe ou un tableau à changer ?" devis />
 </Base>

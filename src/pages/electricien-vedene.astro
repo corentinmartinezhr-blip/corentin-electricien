@@ -108,6 +108,10 @@ const questions = [
   />
   <Tarif titre={`Combien ça coûte à ${nom}`} brume>
     Vous payez mon temps de travail ({decompteTemps}) et le matériel. Venir jusqu'à {nom} ne vous coûte rien.
+    <Fragment slot="suite">
+      Une lampe ou une prise ne marche plus ? Avant de la changer, regardez le tableau électrique : un bouton a peut-être
+      sauté. Tout est expliqué sur la page <a href="/depannage-electrique-avignon/">dépannage électrique</a>.
+    </Fragment>
   </Tarif>
   <Questions titre="Prises, lampes, ventilateur : vos questions" questions={questions} />
   <AppelFinal titre={`Une prise, une lampe ou une panne à ${nom} ?`} devis />

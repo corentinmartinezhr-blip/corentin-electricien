@@ -11,6 +11,9 @@ const pannes = [
   { titre: 'Prise ou interrupteur qui ne marche plus', texte: 'Une prise qui ne marche plus, qui chauffe ou qui fait de petits bruits.' },
   { titre: 'Lumière en panne', texte: "Une lampe, ou toutes les lumières d'une pièce, qui ne s'allument plus." },
   { titre: 'Tableau électrique', texte: 'Un tableau trop vieux, un disjoncteur abîmé, un problème à trouver.' },
+  // Chauffe-eau et radiateur (24/12/2026) : la partie électrique seulement, jamais la plomberie.
+  { titre: 'Chauffe-eau en panne', texte: "Plus d'eau chaude, et pas de fuite : je cherche la panne électrique." },
+  { titre: 'Radiateur électrique en panne', texte: 'Un radiateur qui reste froid, ou un chauffage qui se coupe tout seul.' },
   { titre: 'Panne inconnue', texte: "Vous ne savez pas d'où vient la panne ? Je la trouve et je vous explique." },
 ];
 
@@ -58,10 +61,10 @@ const etapes = [
     }
   }
 
+  /* Huit cartes : deux lignes de quatre sur ordinateur, sans carte seule à la fin. */
   @media (min-width: 64rem) {
     .pannes {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 </style>

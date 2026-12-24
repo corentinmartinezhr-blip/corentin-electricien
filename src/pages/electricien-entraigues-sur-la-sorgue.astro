@@ -105,6 +105,11 @@ const questions = [
   />
   <Tarif titre="Un prix facile à présenter aux copropriétaires" brume>
     Un seul prix de l'heure, {decompteTemps}. Les pièces sont en plus, et le déplacement jusqu'à {nom} est gratuit.
+    <Fragment slot="suite">
+      <strong>Vous habitez une maison ou un appartement à Entraigues ?</strong> C'est le même prix. Pour une prise, une
+      lampe ou un radiateur à changer, voyez <a href="/installation-electrique-avignon/">mes petits travaux</a>. Pour une
+      coupure de courant, voyez <a href="/depannage-electrique-avignon/">mes conseils de dépannage</a>.
+    </Fragment>
   </Tarif>
   <Questions titre="Immeubles et résidences : vos questions" questions={questions} />
   <AppelFinal titre="Une panne dans l'immeuble ou chez vous ?" devis />

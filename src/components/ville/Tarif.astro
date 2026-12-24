@@ -1,5 +1,7 @@
 ---
 // Pages de ville : le tarif du dépannage, le même partout (données : src/data/tarifs.ts).
+// Slot « suite », sous le tarif : quelques phrases propres à la ville, avec un lien vers Dépannage ou Petits travaux
+// (24/12/2026 : chaque page de ville mène maintenant à ces deux pages).
 import GrilleTarifs from '../GrilleTarifs.astro';
 import { offreDepannage } from '../../data/tarifs';
 
@@ -20,6 +22,7 @@ const { titre, brume = false } = Astro.props;
     <div class="grille-tarif">
       <GrilleTarifs titre="Dépannage (prix TTC)" lignes={offreDepannage.grille} />
     </div>
+    <p class="suite"><slot name="suite" /></p>
   </div>
 </section>
 
@@ -27,5 +30,10 @@ const { titre, brume = false } = Astro.props;
   .grille-tarif {
     max-width: 40rem;
     margin-top: 1.5rem;
+  }
+
+  .suite {
+    max-width: 40rem;
+    margin: 1.5rem 0 0;
   }
 </style>

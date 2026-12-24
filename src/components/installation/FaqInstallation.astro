@@ -1,13 +1,12 @@
 ---
 // FAQ de la page Installation : une question par recherche fréquente (prix d'une prise, d'un luminaire,
-// ajout de prise, prise pour voiture électrique, chauffage, tableau, matériel, villes).
+// ajout de prise, prise pour voiture électrique, chauffage, tableau, disjoncteur, matériel, villes).
 // Voir le benchmark « mots-clés » dans les documents du projet (30/10/2026).
 // Voiture électrique : uniquement « prise renforcée jusqu'à 3,7 kW », jamais de borne (pas de qualification IRVE).
 // Prix, temps et villes viennent des données du site : ils suivent tout changement.
 import ListeQuestions from '../ListeQuestions.astro';
-import { communesEnPhrase } from '../../data/entreprise';
+import { communesEnPhrase, entreprise } from '../../data/entreprise';
 import { decompteTemps, tauxInstallation } from '../../data/tarifs';
-
 
 const questions = [
   {
@@ -43,6 +42,11 @@ const questions = [
       "Oui. Remplacer un tableau électrique prend en général une à deux journées, selon la taille du logement. Je passe d'abord voir votre installation et je vous donne un devis gratuit et détaillé.",
   },
   {
+    question: 'Faut-il changer tout le tableau si un disjoncteur est abîmé ?',
+    reponse:
+      "Pas toujours. Le disjoncteur est le petit bouton qui coupe le courant en cas de danger. Souvent, je change seulement celui qui est abîmé, en moins d'une heure. Si le tableau est trop vieux pour une pièce neuve, je vous l'explique et je vous donne un devis gratuit.",
+  },
+  {
     question: 'Le matériel est-il compris dans le prix ?',
     reponse: `Non. Je compte mon temps de travail à ${tauxInstallation} de l'heure (${decompteTemps}). C'est moi qui fournis le matériel (la prise, la lampe, le radiateur…). Il s'ajoute, au prix écrit sur le devis.`,
   },
@@ -56,7 +60,19 @@ const questions = [
 <section class="section section--brume" id="questions" aria-labelledby="questions-titre">
   <div class="conteneur">
     <span class="surtitre">Questions fréquentes</span>
-    <h2 id="questions-titre">Vos questions sur l'installation électrique</h2>
+    <h2 id="questions-titre">Vos questions sur les petits travaux et l'installation</h2>
     <ListeQuestions questions={questions} />
+    <!-- L'autre moitié du métier : un visiteur arrivé ici avec une panne trouve la bonne page. -->
+    <p class="en-panne">
+      Quelque chose ne marche plus ? Allez plutôt sur la page
+      <a href="/depannage-electrique-avignon/">dépannage électrique à {entreprise.ville}</a> : j'arrive
+      {entreprise.delaiCourt}.
+    </p>
   </div>
 </section>
+
+<style>
+  .en-panne {
+    margin: 1.5rem 0 0;
+  }
+</style>
